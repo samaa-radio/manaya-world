@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#ff4d94">
+<title>مُنايا وورلد</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjIwIj4KICA8IS0tINin2YTYr9io2K/ZiNioINio2YjYqNmIOiDZiNin2YLZgSDYqNmK2KrZgdix2KwgLS0+CiAgPGVsbGlwc2UgY3g9IjEwMCIgY3k9IjIwOCIgcng9IjQ0IiByeT0iOSIgZmlsbD0icmdiYSgwLDAsMCwuMTIpIi8+CiAgPGVsbGlwc2UgY3g9IjEwMCIgY3k9IjE1MCIgcng9IjQ2IiByeT0iNTIiIGZpbGw9IiNhODcwM2MiLz4KICA8ZWxsaXBzZSBjeD0iMTAwIiBjeT0iMTU4IiByeD0iMjgiIHJ5PSIzNCIgZmlsbD0iI2Q5YjA3YyIvPgogIDxlbGxpcHNlIGN4PSI1OCIgY3k9IjE1MiIgcng9IjE0IiByeT0iMjYiIGZpbGw9IiNhODcwM2MiLz4KICA8ZWxsaXBzZSBjeD0iMTQyIiBjeT0iMTUyIiByeD0iMTQiIHJ5PSIyNiIgZmlsbD0iI2E4NzAzYyIvPgogIDxlbGxpcHNlIGN4PSI4MiIgY3k9IjIwMCIgcng9IjE2IiByeT0iMTAiIGZpbGw9IiM4YTVhMmIiLz4KICA8ZWxsaXBzZSBjeD0iMTE4IiBjeT0iMjAwIiByeD0iMTYiIHJ5PSIxMCIgZmlsbD0iIzhhNWEyYiIvPgogIDxjaXJjbGUgY3g9IjEwMCIgY3k9Ijc2IiByPSI0MCIgZmlsbD0iI2E4NzAzYyIvPgogIDxjaXJjbGUgY3g9IjcwIiBjeT0iNDQiIHI9IjE0IiBmaWxsPSIjYTg3MDNjIi8+CiAgPGNpcmNsZSBjeD0iMTMwIiBjeT0iNDQiIHI9IjE0IiBmaWxsPSIjYTg3MDNjIi8+CiAgPGNpcmNsZSBjeD0iNzAiIGN5PSI0NCIgcj0iNyIgZmlsbD0iI2Q5YjA3YyIvPgogIDxjaXJjbGUgY3g9IjEzMCIgY3k9IjQ0IiByPSI3IiBmaWxsPSIjZDliMDdjIi8+CiAgPGVsbGlwc2UgY3g9IjEwMCIgY3k9Ijg4IiByeD0iMTgiIHJ5PSIxMyIgZmlsbD0iI2Q5YjA3YyIvPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSI4MiIgcng9IjciIHJ5PSI1IiBmaWxsPSIjNWIzNDEzIi8+CiAgPHBhdGggZD0iTTEwMCA4OCBRMTAwIDk2IDkyIDk4IE0xMDAgODggUTEwMCA5NiAxMDggOTgiIHN0cm9rZT0iIzViMzQxMyIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSI4NCIgY3k9IjY4IiByPSI1LjUiIGZpbGw9IiMzMzIyMWEiLz4KICA8Y2lyY2xlIGN4PSIxMTYiIGN5PSI2OCIgcj0iNS41IiBmaWxsPSIjMzMyMjFhIi8+CiAgPGNpcmNsZSBjeD0iODYiIGN5PSI2NiIgcj0iMS44IiBmaWxsPSIjZmZmIi8+CiAgPGNpcmNsZSBjeD0iMTE4IiBjeT0iNjYiIHI9IjEuOCIgZmlsbD0iI2ZmZiIvPgo8L3N2Zz4K">
+<style>
+/* منايا وورلد — kid UI */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0; height: 100%;
+  font-family: "Segoe UI", "Noto Kufi Arabic", "Cairo", Tahoma, sans-serif;
+  overflow: hidden; touch-action: manipulation;
+  background: linear-gradient(180deg, #b8e6ff 0%, #d9f7d4 55%, #ffeedd 100%);
+  user-select: none; -webkit-user-select: none;
+}
+#app { height: 100%; width: 100%; position: relative; }
+.screen { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; overflow-y: auto; padding: 10px 12px 24px; }
+
+h1.title {
+  font-size: 44px; margin: 18px 0 4px; color: #ff4d94;
+  text-shadow: 2px 2px 0 #fff, 4px 4px 0 rgba(0,0,0,.08);
+  letter-spacing: 1px;
+}
+.subtitle { font-size: 20px; color: #7a4dbb; margin: 0 0 14px; font-weight: bold; }
+
+.bigbtn {
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  width: 88%; max-width: 420px; margin: 10px 0; padding: 20px;
+  font-size: 30px; font-weight: bold; color: #fff;
+  border: none; border-radius: 28px; cursor: pointer;
+  box-shadow: 0 6px 0 rgba(0,0,0,.18); font-family: inherit;
+  transition: transform .08s;
+}
+.bigbtn:active { transform: scale(.96); }
+.bigbtn .em { font-size: 38px; }
+.pink { background: linear-gradient(180deg,#ff77b7,#f0408e); }
+.green { background: linear-gradient(180deg,#5fd66f,#2eb244); }
+.orange { background: linear-gradient(180deg,#ffb14d,#f5820b); }
+.blue { background: linear-gradient(180deg,#5db6ff,#2b7fe0); }
+.purple { background: linear-gradient(180deg,#b98bff,#8a4de8); }
+.red { background: linear-gradient(180deg,#ff7d7d,#e84040); }
+.teal { background: linear-gradient(180deg,#4dd8c8,#18a999); }
+
+.menu-grid { display: flex; flex-direction: column; align-items: center; width: 100%; }
+
+.topbar {
+  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  padding: 4px 2px 10px;
+}
+.topbar .back {
+  background: #fff; border: none; border-radius: 50%; width: 52px; height: 52px;
+  font-size: 26px; box-shadow: 0 3px 0 rgba(0,0,0,.15); cursor: pointer;
+}
+.topbar .t { font-size: 22px; font-weight: bold; color: #5a3d99; }
+.topbar .stars { background:#fff8d6; border-radius: 20px; padding: 6px 12px; font-size: 20px; font-weight: bold; color:#c98a00; box-shadow: 0 3px 0 rgba(0,0,0,.1); }
+
+.letter-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  width: 100%; max-width: 440px; padding: 6px;
+}
+.letter-cell {
+  background: #fff; border-radius: 20px; aspect-ratio: 1;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 42px; font-weight: bold; color: #f0408e;
+  box-shadow: 0 4px 0 rgba(0,0,0,.12); cursor: pointer; border: none; font-family: inherit;
+}
+.letter-cell:active { transform: scale(.93); }
+.letter-cell.en { color: #2b7fe0; }
+
+.detail-card {
+  background: #fff; border-radius: 30px; width: 100%; max-width: 440px;
+  padding: 18px; display: flex; flex-direction: column; align-items: center;
+  box-shadow: 0 6px 0 rgba(0,0,0,.12);
+}
+.giant-letter { font-size: 110px; font-weight: bold; color: #f0408e; line-height: 1.1; }
+.word-row { display: flex; align-items: center; gap: 12px; font-size: 38px; font-weight: bold; color: #5a3d99; margin: 8px 0; }
+.word-row .em { font-size: 54px; }
+.speak-btn {
+  background: #ffd94d; border: none; border-radius: 50%; width: 64px; height: 64px;
+  font-size: 30px; box-shadow: 0 4px 0 rgba(0,0,0,.15); cursor: pointer;
+}
+.row { display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.navbtns { display: flex; gap: 18px; margin-top: 12px; }
+.navbtns button {
+  font-size: 24px; font-weight: bold; border: none; border-radius: 20px;
+  padding: 10px 26px; background: #b98bff; color: #fff; cursor: pointer;
+  box-shadow: 0 4px 0 rgba(0,0,0,.15); font-family: inherit;
+}
+
+canvas.draw {
+  background: #fff; border-radius: 24px; box-shadow: 0 5px 0 rgba(0,0,0,.12);
+  touch-action: none; max-width: 94vw;
+}
+.palette { display: flex; gap: 10px; margin: 12px 0; flex-wrap: wrap; justify-content: center; }
+.swatch { width: 46px; height: 46px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 3px 0 rgba(0,0,0,.15); cursor: pointer; }
+.swatch.sel { border-color: #333; transform: scale(1.12); }
+
+.lesson-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; width: 100%; max-width: 440px; padding: 8px; }
+.lesson-btn {
+  background: linear-gradient(180deg,#fff,#ffe9f4); border: none; border-radius: 22px;
+  padding: 18px 8px; font-size: 24px; font-weight: bold; color: #d12f7c;
+  box-shadow: 0 4px 0 rgba(0,0,0,.12); cursor: pointer; font-family: inherit;
+}
+.lesson-btn:active { transform: scale(.95); }
+
+.num-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; width: 100%; max-width: 440px; padding: 8px; }
+.num-cell {
+  background:#fff; border-radius: 20px; padding: 12px 6px; display: flex; flex-direction: column;
+  align-items: center; gap: 4px; box-shadow: 0 4px 0 rgba(0,0,0,.12); cursor: pointer; border: none; font-family: inherit;
+}
+.num-cell .n { font-size: 40px; font-weight: bold; color: #2b7fe0; }
+.num-cell .w { font-size: 22px; font-weight: bold; color: #5a3d99; }
+.num-cell .o { font-size: 16px; line-height: 1.2; min-height: 20px; }
+
+.question { font-size: 54px; font-weight: bold; color: #333; background: #fff; border-radius: 26px; padding: 18px 30px; box-shadow: 0 5px 0 rgba(0,0,0,.12); margin: 14px 0; direction: ltr; }
+.answers { display: flex; gap: 16px; margin-top: 10px; }
+.answers button {
+  width: 92px; height: 92px; border-radius: 50%; border: none; font-size: 36px; font-weight: bold;
+  background: linear-gradient(180deg,#fff,#e8f3ff); color: #2b7fe0; cursor: pointer;
+  box-shadow: 0 5px 0 rgba(0,0,0,.15); font-family: inherit;
+}
+.answers button:active { transform: scale(.92); }
+.feedback { font-size: 34px; font-weight: bold; min-height: 46px; margin-top: 8px; }
+.feedback.good { color: #2eb244; }
+.feedback.bad { color: #e84040; }
+.progress { font-size: 20px; color: #7a4dbb; font-weight: bold; }
+
+/* home scene */
+.scene { position: relative; width: 100%; max-width: 460px; height: 210px; margin-top: 4px; }
+.scene img { position: absolute; bottom: 0; }
+.scene .manaya { height: 136px; right: 4%; animation: sway 3.2s ease-in-out infinite .2s; }
+.scene .masha { height: 128px; right: 36%; animation: sway 3s ease-in-out infinite; }
+.scene .dora { height: 126px; right: 64%; animation: sway 3.4s ease-in-out infinite .4s; }
+.scene .teddy { height: 90px; left: 4%; animation: none; }
+@keyframes sway { 0%,100%{ transform: rotate(-2deg);} 50%{ transform: rotate(2deg);} }
+
+/* garden map */
+.map-path { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; max-width: 420px; padding: 10px 0; }
+.level-node {
+  width: 84px; height: 84px; border-radius: 50%; border: none; font-size: 32px; font-weight: bold;
+  color: #fff; cursor: pointer; box-shadow: 0 5px 0 rgba(0,0,0,.2); font-family: inherit;
+  background: linear-gradient(180deg,#5fd66f,#2eb244);
+}
+.level-node.locked { background: #bbb; cursor: default; }
+.level-node .st { display: block; font-size: 16px; color: #ffe27a; }
+.map-row { display: flex; align-items: center; gap: 20px; }
+.map-side { width: 110px; height: 110px; }
+
+/* game stage */
+.stage { position: relative; width: 100%; max-width: 480px; height: 62vh; min-height: 380px; border-radius: 26px; overflow: hidden;
+  background: linear-gradient(180deg,#aee7ff 0%, #cdf3c0 60%, #9fe09a 100%); box-shadow: 0 5px 0 rgba(0,0,0,.15); touch-action: manipulation; }
+.stage .actor { position: absolute; bottom: 8px; }
+.stage .teddy-w { position: absolute; bottom: 8px; left: 10px; height: 90px; }
+.stage .teddy-w.happy { animation: jump .5s ease 3; }
+@keyframes jump { 0%,100%{transform: translateY(0);} 50%{transform: translateY(-22px);} }
+.tapitem { position: absolute; cursor: pointer; font-size: 46px; transition: transform .15s; border: none; background: none; }
+.tapitem:active { transform: scale(1.25); }
+.game-hud { width: 100%; max-width: 480px; display: flex; justify-content: space-between; align-items: center; padding: 8px 4px; font-size: 22px; font-weight: bold; color: #5a3d99; }
+.game-msg { font-size: 30px; font-weight: bold; color: #d12f7c; min-height: 40px; text-align: center; padding: 4px; }
+.win-overlay {
+  position: absolute; inset: 0; background: rgba(255,255,255,.88); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 10px; z-index: 5;
+}
+.win-overlay .big { font-size: 40px; font-weight: bold; color: #f0408e; }
+.win-overlay .st { font-size: 56px; }
+.nextbtn { font-size: 26px; font-weight: bold; border: none; border-radius: 24px; padding: 14px 34px;
+  background: linear-gradient(180deg,#5fd66f,#2eb244); color: #fff; box-shadow: 0 5px 0 rgba(0,0,0,.2); cursor: pointer; font-family: inherit; }
+
+.stepbar { display: flex; gap: 10px; margin: 10px 0; flex-wrap: wrap; justify-content: center; }
+.stepbar button { font-size: 22px; font-weight: bold; border: none; border-radius: 18px; padding: 10px 20px;
+  background: #5db6ff; color: #fff; cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,.15); font-family: inherit; }
+.step-instr { font-size: 24px; font-weight: bold; color: #5a3d99; background: #fff; border-radius: 16px; padding: 8px 16px; margin-top: 8px; box-shadow: 0 3px 0 rgba(0,0,0,.1); }
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// مُنايا وورلد — بيانات الدروس (v1.1: باللهجة المصرية)
+"use strict";
+
+const AR_LETTERS = [
+  ["أ","أسد","🦁"],["ب","بطة","🦆"],["ت","تفاحة","🍎"],["ث","ثعلب","🦊"],
+  ["ج","جمل","🐪"],["ح","حصان","🐴"],["خ","خروف","🐑"],["د","دب","🐻"],
+  ["ذ","ذرة","🌽"],["ر","وردة","🌹"],["ز","زرافة","🦒"],["س","سمكة","🐟"],
+  ["ش","شمس","☀️"],["ص","صقر","🦅"],["ض","ضفدعة","🐸"],["ط","طيارة","✈️"],
+  ["ظ","ظرف","✉️"],["ع","عصفور","🐦"],["غ","غيمة","☁️"],["ف","فيل","🐘"],
+  ["ق","قمر","🌙"],["ك","كتاب","📖"],["ل","ليمون","🍋"],["م","موز","🍌"],
+  ["ن","نحلة","🐝"],["هـ","هلال","🌙"],["و","وش","😊"],["ي","يد","✋"]
+];
+
+// أسماء الحروف للنطق
+const AR_LETTER_NAMES = {
+  "أ":"ألف","ب":"باء","ت":"تاء","ث":"ثاء","ج":"جيم","ح":"حاء","خ":"خاء",
+  "د":"دال","ذ":"ذال","ر":"راء","ز":"زاي","س":"سين","ش":"شين","ص":"صاد",
+  "ض":"ضاد","ط":"طاء","ظ":"ظاء","ع":"عين","غ":"غين","ف":"فاء","ق":"قاف",
+  "ك":"كاف","ل":"لام","م":"ميم","ن":"نون","هـ":"هاء","و":"واو","ي":"ياء"
+};
+
+const AR_WORDS = [
+  ["بابا","👨"],["ماما","👩"],["بيت","🏠"],["باب","🚪"],["نور","💡"],
+  ["قطة","🐱"],["كلب","🐶"],["حوت","🐳"],["ورد","🌷"],["تمر","🌴"]
+];
+
+const EN_LETTERS = [
+  ["A","Apple","🍎"],["B","Ball","⚽"],["C","Cat","🐱"],["D","Dog","🐶"],
+  ["E","Elephant","🐘"],["F","Fish","🐟"],["G","Grapes","🍇"],["H","House","🏠"],
+  ["I","Ice cream","🍦"],["J","Juice","🧃"],["K","Kite","🪁"],["L","Lion","🦁"],
+  ["M","Moon","🌙"],["N","Nose","👃"],["O","Orange","🍊"],["P","Pizza","🍕"],
+  ["Q","Queen","👸"],["R","Rabbit","🐰"],["S","Sun","☀️"],["T","Tree","🌳"],
+  ["U","Umbrella","☂️"],["V","Violin","🎻"],["W","Water","💧"],["X","Xylophone","🎵"],
+  ["Y","Yellow","💛"],["Z","Zebra","🦓"]
+];
+
+// الأرقام بالمصري
+const AR_ONES = ["صفر","واحد","اتنين","تلاتة","أربعة","خمسة","ستة","سبعة","تمانية","تسعة","عشرة"];
+const AR_TEENS = {"11":"حداشر","12":"اتناشر","13":"تلاتاشر","14":"أربعتاشر","15":"خمستاشر","16":"ستاشر","17":"سبعتاشر","18":"تمانتاشر","19":"تسعتاشر"};
+const AR_TENS = {"2":"عشرين","3":"تلاتين","4":"أربعين","5":"خمسين","6":"ستين","7":"سبعين","8":"تمانين","9":"تسعين"};
+function numToArabic(n){
+  if(n<=10) return AR_ONES[n];
+  if(n===100) return "مية";
+  if(n<20) return AR_TEENS[n];
+  const t = Math.floor(n/10), u = n%10;
+  if(u===0) return AR_TENS[t];
+  return AR_ONES[u]+" و"+AR_TENS[t];
+}
+function numToEnglish(n){
+  const o=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
+  const t=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+  if(n<20) return o[n];
+  if(n===100) return "one hundred";
+  const tn=Math.floor(n/10), u=n%10;
+  return u? t[tn]+"-"+o[u] : t[tn];
+}
+
+// دروس الرسم: كل خطوة تعليمة + دليل يتراكم
+const DRAW_LESSONS = [
+  { name:"شمس", icon:"☀️", steps:[
+    {t:"ارسمي دايرة كبيرة في النص", d:(c)=>{circle(c,200,170,70);}},
+    {t:"ارسمي خطوط حوالين الدايرة زي شعاع الشمس", d:(c)=>{for(let i=0;i<8;i++){const a=i*Math.PI/4; line(c,200+Math.cos(a)*85,170+Math.sin(a)*85,200+Math.cos(a)*115,170+Math.sin(a)*115);}}},
+    {t:"ارسمي عينين", d:(c)=>{circle(c,180,160,8);circle(c,220,160,8);}},
+    {t:"وارسمي ابتسامة حلوة", d:(c)=>{c.beginPath();c.arc(200,180,28,0.2*Math.PI,0.8*Math.PI);c.stroke();}}
+  ]},
+  { name:"بيت", icon:"🏠", steps:[
+    {t:"ارسمي مربع كبير", d:(c)=>{rect(c,130,170,140,110);}},
+    {t:"ارسمي السقف مثلث", d:(c)=>{tri(c,115,170,285,170,200,90);}},
+    {t:"ارسمي الباب", d:(c)=>{rect(c,180,220,40,60);}},
+    {t:"ارسمي شباكين", d:(c)=>{rect(c,145,190,28,28);rect(c,227,190,28,28);}}
+  ]},
+  { name:"وردة", icon:"🌹", steps:[
+    {t:"ارسمي دايرة صغيرة فوق", d:(c)=>{circle(c,200,120,25);}},
+    {t:"ارسمي وردات صغيرة حوالين الدايرة", d:(c)=>{for(let i=0;i<5;i++){const a=i*2*Math.PI/5 - Math.PI/2; circle(c,200+Math.cos(a)*48,120+Math.sin(a)*48,22);}}},
+    {t:"ارسمي العود خط طويل نازل", d:(c)=>{line(c,200,168,200,290);}},
+    {t:"ارسمي ورقتين خضرا", d:(c)=>{leaf(c,200,230,-1);leaf(c,200,255,1);}}
+  ]},
+  { name:"فراشة", icon:"🦋", steps:[
+    {t:"ارسمي جسم الفراشة خط تخين", d:(c)=>{line(c,200,110,200,230);}},
+    {t:"ارسمي جناحين فوق", d:(c)=>{circle(c,160,140,38);circle(c,240,140,38);}},
+    {t:"وارسمي جناحين تحت", d:(c)=>{circle(c,165,200,26);circle(c,235,200,26);}},
+    {t:"ارسمي قرنين فوق راسها", d:(c)=>{c.beginPath();c.moveTo(196,110);c.quadraticCurveTo(180,80,168,72);c.stroke();c.beginPath();c.moveTo(204,110);c.quadraticCurveTo(220,80,232,72);c.stroke();}}
+  ]},
+  { name:"قطة", icon:"🐱", steps:[
+    {t:"ارسمي دايرة كبيرة للوش", d:(c)=>{circle(c,200,150,60);}},
+    {t:"ارسمي ودنين مثلثين", d:(c)=>{tri(c,152,118,182,96,166,138);tri(c,248,118,218,96,234,138);}},
+    {t:"ارسمي عينين ومناخير صغيرة", d:(c)=>{circle(c,180,145,7);circle(c,220,145,7);tri(c,193,165,207,165,200,174);}},
+    {t:"ارسمي الشوارب والبسمة", d:(c)=>{line(c,150,170,175,175);line(c,150,182,175,180);line(c,250,170,225,175);line(c,250,182,225,180);c.beginPath();c.arc(192,180,10,0,Math.PI);c.stroke();c.beginPath();c.arc(208,180,10,0,Math.PI);c.stroke();}}
+  ]}
+];
+function circle(c,x,y,r){c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.stroke();}
+function rect(c,x,y,w,h){c.strokeRect(x,y,w,h);}
+function tri(c,x1,y1,x2,y2,x3,y3){c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.lineTo(x3,y3);c.closePath();c.stroke();}
+function line(c,x1,y1,x2,y2){c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();}
+function leaf(c,x,y,dir){c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+40*dir,y-15,x+55*dir,y-40);c.quadraticCurveTo(x+20*dir,y-30,x,y);c.stroke();}
+
+// مُنايا وورلد — النظام الأساسي وشاشات المذاكرة
+"use strict";
+
+const app = document.getElementById("app");
+
+/* ---------- نطق ---------- */
+function speak(text, lang){
+  lang = lang || "ar";
+  try{
+    if(window.Manaya && Manaya.speak){ Manaya.speak(text, lang); return; }
+  }catch(e){}
+  try{
+    const u = new SpeechSynthesisUtterance(text.replace(/[َ-ّْ]/g,""));
+    u.lang = lang === "ar" ? "ar-SA" : "en-US";
+    u.rate = 0.8;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ---------- أصوات ---------- */
+let actx = null;
+function tone(freq, dur, delay){
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = "sine"; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.18, actx.currentTime + (delay||0));
+    g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + (delay||0) + dur);
+    o.connect(g); g.connect(actx.destination);
+    o.start(actx.currentTime + (delay||0)); o.stop(actx.currentTime + (delay||0) + dur);
+  }catch(e){}
+}
+function sndGood(){ tone(660,.12,0); tone(880,.14,.12); tone(1100,.22,.26); }
+function sndBad(){ tone(220,.25,0); }
+function sndTap(){ tone(520,.06,0); }
+function sndWin(){ [523,659,784,1046,1318].forEach((f,i)=>tone(f,.18,i*.13)); }
+
+/* ---------- تقدم ---------- */
+function loadProg(){ try{ return JSON.parse(localStorage.getItem("manayaProg")) || {}; }catch(e){ return {}; } }
+function saveProg(p){ try{ localStorage.setItem("manayaProg", JSON.stringify(p)); }catch(e){} }
+let prog = loadProg();
+if(!prog.stars) prog.stars = {};        // game levels: id -> stars
+if(!prog.lessons) prog.lessons = {};    // study badges
+function totalStars(){ return Object.values(prog.stars).reduce((a,b)=>a+b,0); }
+function gameStars(i){ return prog.stars["g"+i] || 0; }
+function levelUnlocked(i){ if(i<=1) return true; return gameStars(i-1) > 0; }
+
+/* ---------- تنقل ---------- */
+const stack = [];
+function go(route, arg){ stack.push([route, arg]); render(route, arg); }
+function back(){ stack.pop(); const top = stack[stack.length-1] || ["home"]; render(top[0], top[1]); }
+function home(){ stack.length = 0; stack.push(["home"]); render("home"); }
+
+function render(route, arg){
+  window.scrollTo(0,0);
+  const fn = SCREENS[route] || SCREENS.home;
+  app.innerHTML = "";
+  fn(app, arg);
+}
+
+function topbar(title, onback){
+  const bar = document.createElement("div");
+  bar.className = "topbar";
+  bar.innerHTML = `<button class="back">→</button><div class="t"></div><div class="stars">⭐ ${totalStars()}</div>`;
+  bar.querySelector(".t").textContent = title;
+  bar.querySelector(".back").onclick = ()=>{ sndTap(); (onback||back)(); };
+  return bar;
+}
+function el(tag, cls, txt){ const e = document.createElement(tag); if(cls) e.className = cls; if(txt!==undefined) e.textContent = txt; return e; }
+function bigBtn(label, color, em, onclick){
+  const b = el("button","bigbtn "+color);
+  b.innerHTML = `<span class="em">${em}</span><span>${label}</span>`;
+  b.onclick = ()=>{ sndTap(); onclick(); };
+  return b;
+}
+
+/* ---------- الشاشات ---------- */
+const SCREENS = {};
+
+
+/* قائمة اللعب */
+SCREENS.play = function(root){
+  const s = el("div","screen");
+  s.appendChild(topbar("نلعب 🎮"));
+  const scene = el("div","scene");
+  scene.innerHTML = `<img class="manaya" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjYwIj4KICA8IS0tINmF2YbYp9mK2Kc6INio2LfZhNipINin2YTZhNi52KjYqSDigJQg2KjZhtiqINio2LbZgdmK2LHYqtmK2YYg2YjZgdiz2KrYp9mGINmF2YjZgSAtLT4KICA8ZWxsaXBzZSBjeD0iMTAwIiBjeT0iMjQ4IiByeD0iNDYiIHJ5PSIxMCIgZmlsbD0icmdiYSgwLDAsMCwuMTIpIi8+CiAgPHBhdGggZD0iTTcwIDE0MCBRNjAgMjAwIDY2IDIzMiBMMTM0IDIzMiBRMTQwIDIwMCAxMzAgMTQwIFoiIGZpbGw9IiNiMDZlZTgiLz4KICA8cGF0aCBkPSJNNzAgMTQwIFExMDAgMTI4IDEzMCAxNDAgTDEzMCAxNTIgUTEwMCAxNDAgNzAgMTUyIFoiIGZpbGw9IiM5NjUyZDYiLz4KICA8cmVjdCB4PSI4NiIgeT0iMjI4IiB3aWR0aD0iMTAiIGhlaWdodD0iMTgiIHJ4PSI1IiBmaWxsPSIjZmZjZjllIi8+CiAgPHJlY3QgeD0iMTA0IiB5PSIyMjgiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxOCIgcng9IjUiIGZpbGw9IiNmZmNmOWUiLz4KICA8ZWxsaXBzZSBjeD0iOTEiIGN5PSIyNDkiIHJ4PSIxMCIgcnk9IjYiIGZpbGw9IiM3YTNmYzAiLz4KICA8ZWxsaXBzZSBjeD0iMTA5IiBjeT0iMjQ5IiByeD0iMTAiIHJ5PSI2IiBmaWxsPSIjN2EzZmMwIi8+CiAgPHBhdGggZD0iTTY2IDE0OCBRNDggMTcwIDUyIDE5MCIgc3Ryb2tlPSIjZmZjZjllIiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KICA8cGF0aCBkPSJNMTM0IDE0OCBRMTUyIDE3MCAxNDggMTkwIiBzdHJva2U9IiNmZmNmOWUiIHN0cm9rZS13aWR0aD0iMTIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSIvPgogIDxjaXJjbGUgY3g9IjEwMCIgY3k9IjkyIiByPSI0NiIgZmlsbD0iI2ZmY2Y5ZSIvPgogIDxwYXRoIGQ9Ik01NCA5MiBRNTIgNDAgMTAwIDM4IFExNDggNDAgMTQ2IDkyIFExNDYgNjYgMTI4IDYwIFExMzggODQgMTMwIDkyIFExMjAgNjYgMTAwIDYyIFE4MCA2NiA3MCA5MiBRNjIgODQgNzIgNjAgUTU0IDY2IDU0IDkyIFoiIGZpbGw9IiM1YjM0MTMiLz4KICA8Y2lyY2xlIGN4PSI1MiIgY3k9IjExMiIgcj0iMTYiIGZpbGw9IiM1YjM0MTMiLz4KICA8Y2lyY2xlIGN4PSIxNDgiIGN5PSIxMTIiIHI9IjE2IiBmaWxsPSIjNWIzNDEzIi8+CiAgPGNpcmNsZSBjeD0iNTIiIGN5PSIxMTIiIHI9IjciIGZpbGw9IiNlODRkOGEiLz4KICA8Y2lyY2xlIGN4PSIxNDgiIGN5PSIxMTIiIHI9IjciIGZpbGw9IiNlODRkOGEiLz4KICA8Y2lyY2xlIGN4PSI4NCIgY3k9IjkyIiByPSI2IiBmaWxsPSIjMzMyMjFhIi8+CiAgPGNpcmNsZSBjeD0iMTE2IiBjeT0iOTIiIHI9IjYiIGZpbGw9IiMzMzIyMWEiLz4KICA8Y2lyY2xlIGN4PSI4NiIgY3k9IjkwIiByPSIyIiBmaWxsPSIjZmZmIi8+CiAgPGNpcmNsZSBjeD0iMTE4IiBjeT0iOTAiIHI9IjIiIGZpbGw9IiNmZmYiLz4KICA8Y2lyY2xlIGN4PSI3MiIgY3k9IjEwNiIgcj0iNiIgZmlsbD0iI2ZmYjBiMCIgb3BhY2l0eT0iLjgiLz4KICA8Y2lyY2xlIGN4PSIxMjgiIGN5PSIxMDYiIHI9IjYiIGZpbGw9IiNmZmIwYjAiIG9wYWNpdHk9Ii44Ii8+CiAgPHBhdGggZD0iTTg4IDExMCBRMTAwIDEyMiAxMTIgMTEwIiBzdHJva2U9IiNhMzRkMmMiIHN0cm9rZS13aWR0aD0iNCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo="><img class="masha" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjYwIj4KICA8IS0tINmF2KfYtNinOiDYqNmG2Kog2LTZgtmK2Kkg2KjYqNmG2K/Yp9mG2Kkg2YjZgdiz2KrYp9mGINmI2LHYr9mKIC0tPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSIyNDgiIHJ4PSI0NiIgcnk9IjEwIiBmaWxsPSJyZ2JhKDAsMCwwLC4xMikiLz4KICA8cGF0aCBkPSJNNjQgMTM2IFE1NCAyMDAgNjIgMjM0IEwxMzggMjM0IFExNDYgMjAwIDEzNiAxMzYgUTEwMCAxMjIgNjQgMTM2IFoiIGZpbGw9IiNmZjdmYjIiLz4KICA8cGF0aCBkPSJNNjQgMTM2IFExMDAgMTIyIDEzNiAxMzYgTDEzNiAxNTAgUTEwMCAxMzYgNjQgMTUwIFoiIGZpbGw9IiNmMDUyOWIiLz4KICA8cmVjdCB4PSI4NiIgeT0iMjMwIiB3aWR0aD0iMTAiIGhlaWdodD0iMTYiIHJ4PSI1IiBmaWxsPSIjZmZkOWI4Ii8+CiAgPHJlY3QgeD0iMTA0IiB5PSIyMzAiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxNiIgcng9IjUiIGZpbGw9IiNmZmQ5YjgiLz4KICA8ZWxsaXBzZSBjeD0iOTEiIGN5PSIyNDkiIHJ4PSIxMCIgcnk9IjYiIGZpbGw9IiNjMjM1NzQiLz4KICA8ZWxsaXBzZSBjeD0iMTA5IiBjeT0iMjQ5IiByeD0iMTAiIHJ5PSI2IiBmaWxsPSIjYzIzNTc0Ii8+CiAgPHBhdGggZD0iTTY0IDE0OCBRNDQgMTY4IDUwIDE5MiIgc3Ryb2tlPSIjZmZkOWI4IiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KICA8cGF0aCBkPSJNMTM2IDE0OCBRMTU2IDE2OCAxNTAgMTkyIiBzdHJva2U9IiNmZmQ5YjgiIHN0cm9rZS13aWR0aD0iMTIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSIvPgogIDxjaXJjbGUgY3g9IjEwMCIgY3k9Ijg4IiByPSI0NCIgZmlsbD0iI2ZmZDliOCIvPgogIDxwYXRoIGQ9Ik01NCA4OCBRNTAgMzAgMTAwIDI4IFExNTAgMzAgMTQ2IDg4IEwxNDYgMTEyIFExMzAgMTI0IDEwMCAxMjQgUTcwIDEyNCA1NCAxMTIgWiIgZmlsbD0iI2ZmOWVjNiIvPgogIDxwYXRoIGQ9Ik02MiA3OCBRNzAgNDYgMTAwIDQ0IFExMzAgNDYgMTM4IDc4IFExMjAgNjIgMTAwIDYyIFE4MCA2MiA2MiA3OCBaIiBmaWxsPSIjZmZjMmRhIi8+CiAgPHBhdGggZD0iTTEzOCA2MCBMMTYwIDQ0IEwxNTIgNzIgWiIgZmlsbD0iI2ZmOWVjNiIvPgogIDxjaXJjbGUgY3g9Ijg0IiBjeT0iODgiIHI9IjYiIGZpbGw9IiMyZjRkMmEiLz4KICA8Y2lyY2xlIGN4PSIxMTYiIGN5PSI4OCIgcj0iNiIgZmlsbD0iIzJmNGQyYSIvPgogIDxjaXJjbGUgY3g9Ijg2IiBjeT0iODYiIHI9IjIiIGZpbGw9IiNmZmYiLz4KICA8Y2lyY2xlIGN4PSIxMTgiIGN5PSI4NiIgcj0iMiIgZmlsbD0iI2ZmZiIvPgogIDxjaXJjbGUgY3g9IjczIiBjeT0iMTAyIiByPSI2IiBmaWxsPSIjZmZiMGIwIiBvcGFjaXR5PSIuOCIvPgogIDxjaXJjbGUgY3g9IjEyNyIgY3k9IjEwMiIgcj0iNiIgZmlsbD0iI2ZmYjBiMCIgb3BhY2l0eT0iLjgiLz4KICA8cGF0aCBkPSJNODggMTA2IFExMDAgMTIwIDExMiAxMDYiIHN0cm9rZT0iI2EzNGQyYyIgc3Ryb2tlLXdpZHRoPSI0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg=="><img class="dora" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjYwIj4KICA8IS0tINiv2YjYsdinOiDZhdiz2KrZg9i02YHYqSDYqNi02LnYsSDZgti12YrYsSDYqNmG2Yog2YjYqNmE2YjZgdixINmI2LHYr9mKINmI2LTZhti32Kkg2LjZh9ixIC0tPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSIyNDgiIHJ4PSI0NiIgcnk9IjEwIiBmaWxsPSJyZ2JhKDAsMCwwLC4xMikiLz4KICA8cmVjdCB4PSI1OCIgeT0iMTE4IiB3aWR0aD0iMjYiIGhlaWdodD0iNjYiIHJ4PSIxMiIgZmlsbD0iI2Y1YjUzZiIvPgogIDxyZWN0IHg9IjYwIiB5PSIxMjIiIHdpZHRoPSIyMiIgaGVpZ2h0PSI4IiByeD0iNCIgZmlsbD0iI2Q5OWEyYiIvPgogIDxyZWN0IHg9IjY0IiB5PSIxNDgiIHdpZHRoPSI3MiIgaGVpZ2h0PSI2MCIgcng9IjE2IiBmaWxsPSIjZmY2ZjkxIi8+CiAgPHJlY3QgeD0iNzAiIHk9IjIwNCIgd2lkdGg9IjI2IiBoZWlnaHQ9IjMwIiByeD0iOCIgZmlsbD0iI2ZmOTE0MiIvPgogIDxyZWN0IHg9IjEwNCIgeT0iMjA0IiB3aWR0aD0iMjYiIGhlaWdodD0iMzAiIHJ4PSI4IiBmaWxsPSIjZmY5MTQyIi8+CiAgPHJlY3QgeD0iNzQiIHk9IjIzMCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjE2IiByeD0iNSIgZmlsbD0iI2ZmY2Y5ZSIvPgogIDxyZWN0IHg9IjExMiIgeT0iMjMwIiB3aWR0aD0iMTAiIGhlaWdodD0iMTYiIHJ4PSI1IiBmaWxsPSIjZmZjZjllIi8+CiAgPGVsbGlwc2UgY3g9Ijc5IiBjeT0iMjQ5IiByeD0iMTEiIHJ5PSI2IiBmaWxsPSIjZTg1NDU0Ii8+CiAgPGVsbGlwc2UgY3g9IjExNyIgY3k9IjI0OSIgcng9IjExIiByeT0iNiIgZmlsbD0iI2U4NTQ1NCIvPgogIDxwYXRoIGQ9Ik02NiAxNTIgUTQ2IDE3MiA1MiAxOTYiIHN0cm9rZT0iI2ZmY2Y5ZSIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIi8+CiAgPHBhdGggZD0iTTEzNCAxNTIgUTE1NCAxNzIgMTQ4IDE5NiIgc3Ryb2tlPSIjZmZjZjllIiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KICA8Y2lyY2xlIGN4PSIxMDAiIGN5PSI4OCIgcj0iNDQiIGZpbGw9IiNmZmNmOWUiLz4KICA8cGF0aCBkPSJNNTYgOTYgUTUyIDM2IDEwMCAzNCBRMTQ4IDM2IDE0NCA5NiBRMTQ0IDExMiAxMzggMTE4IFExNDAgODQgMTI0IDcwIFExMjggOTIgMTIwIDk2IFExMTIgNjYgMTAwIDYyIFE4OCA2NiA4MCA5NiBRNzIgOTIgNzYgNzAgUTYwIDg0IDYyIDExOCBRNTYgMTEyIDU2IDk2IFoiIGZpbGw9IiM2YjNhMTIiLz4KICA8Y2lyY2xlIGN4PSI4NCIgY3k9IjkwIiByPSI2IiBmaWxsPSIjNWEyZDBjIi8+CiAgPGNpcmNsZSBjeD0iMTE2IiBjeT0iOTAiIHI9IjYiIGZpbGw9IiM1YTJkMGMiLz4KICA8Y2lyY2xlIGN4PSI4NiIgY3k9Ijg4IiByPSIyIiBmaWxsPSIjZmZmIi8+CiAgPGNpcmNsZSBjeD0iMTE4IiBjeT0iODgiIHI9IjIiIGZpbGw9IiNmZmYiLz4KICA8Y2lyY2xlIGN4PSI3MyIgY3k9IjEwNCIgcj0iNiIgZmlsbD0iI2ZmYjBiMCIgb3BhY2l0eT0iLjgiLz4KICA8Y2lyY2xlIGN4PSIxMjciIGN5PSIxMDQiIHI9IjYiIGZpbGw9IiNmZmIwYjAiIG9wYWNpdHk9Ii44Ii8+CiAgPHBhdGggZD0iTTg2IDEwOCBRMTAwIDEyMiAxMTQgMTA4IiBzdHJva2U9IiNhMzRkMmMiIHN0cm9rZS13aWR0aD0iNCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo="><img class="teddy" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjIwIj4KICA8IS0tINin2YTYr9io2K/ZiNioINio2YjYqNmIOiDZiNin2YLZgSDYqNmK2KrZgdix2KwgLS0+CiAgPGVsbGlwc2UgY3g9IjEwMCIgY3k9IjIwOCIgcng9IjQ0IiByeT0iOSIgZmlsbD0icmdiYSgwLDAsMCwuMTIpIi8+CiAgPGVsbGlwc2UgY3g9IjEwMCIgY3k9IjE1MCIgcng9IjQ2IiByeT0iNTIiIGZpbGw9IiNhODcwM2MiLz4KICA8ZWxsaXBzZSBjeD0iMTAwIiBjeT0iMTU4IiByeD0iMjgiIHJ5PSIzNCIgZmlsbD0iI2Q5YjA3YyIvPgogIDxlbGxpcHNlIGN4PSI1OCIgY3k9IjE1MiIgcng9IjE0IiByeT0iMjYiIGZpbGw9IiNhODcwM2MiLz4KICA8ZWxsaXBzZSBjeD0iMTQyIiBjeT0iMTUyIiByeD0iMTQiIHJ5PSIyNiIgZmlsbD0iI2E4NzAzYyIvPgogIDxlbGxpcHNlIGN4PSI4MiIgY3k9IjIwMCIgcng9IjE2IiByeT0iMTAiIGZpbGw9IiM4YTVhMmIiLz4KICA8ZWxsaXBzZSBjeD0iMTE4IiBjeT0iMjAwIiByeD0iMTYiIHJ5PSIxMCIgZmlsbD0iIzhhNWEyYiIvPgogIDxjaXJjbGUgY3g9IjEwMCIgY3k9Ijc2IiByPSI0MCIgZmlsbD0iI2E4NzAzYyIvPgogIDxjaXJjbGUgY3g9IjcwIiBjeT0iNDQiIHI9IjE0IiBmaWxsPSIjYTg3MDNjIi8+CiAgPGNpcmNsZSBjeD0iMTMwIiBjeT0iNDQiIHI9IjE0IiBmaWxsPSIjYTg3MDNjIi8+CiAgPGNpcmNsZSBjeD0iNzAiIGN5PSI0NCIgcj0iNyIgZmlsbD0iI2Q5YjA3YyIvPgogIDxjaXJjbGUgY3g9IjEzMCIgY3k9IjQ0IiByPSI3IiBmaWxsPSIjZDliMDdjIi8+CiAgPGVsbGlwc2UgY3g9IjEwMCIgY3k9Ijg4IiByeD0iMTgiIHJ5PSIxMyIgZmlsbD0iI2Q5YjA3YyIvPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSI4MiIgcng9IjciIHJ5PSI1IiBmaWxsPSIjNWIzNDEzIi8+CiAgPHBhdGggZD0iTTEwMCA4OCBRMTAwIDk2IDkyIDk4IE0xMDAgODggUTEwMCA5NiAxMDggOTgiIHN0cm9rZT0iIzViMzQxMyIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSI4NCIgY3k9IjY4IiByPSI1LjUiIGZpbGw9IiMzMzIyMWEiLz4KICA8Y2lyY2xlIGN4PSIxMTYiIGN5PSI2OCIgcj0iNS41IiBmaWxsPSIjMzMyMjFhIi8+CiAgPGNpcmNsZSBjeD0iODYiIGN5PSI2NiIgcj0iMS44IiBmaWxsPSIjZmZmIi8+CiAgPGNpcmNsZSBjeD0iMTE4IiBjeT0iNjYiIHI9IjEuOCIgZmlsbD0iI2ZmZiIvPgo8L3N2Zz4K">`;
+  s.appendChild(scene);
+  s.appendChild(bigBtn("حديقة مُنايا","green","🌳",()=>{ speak("حديقة مُنايا"); go("map"); }));
+  s.appendChild(bigBtn("بيت الباربي","pink","🏠",()=>{ speak("بيت الباربي"); go("house"); }));
+  root.appendChild(s);
+};
+
+/* الرئيسية */
+SCREENS.home = function(root){
+  const s = el("div","screen");
+  const t = el("h1","title","مُنَايَا وُورْلْد 🌍");
+  const sub = el("p","subtitle","أهلا يا مُنايا! يلا نلعب ونتعلم");
+  const scene = el("div","scene");
+  scene.innerHTML = `<img class="manaya" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjYwIj4KICA8IS0tINmF2YbYp9mK2Kc6INio2LfZhNipINin2YTZhNi52KjYqSDigJQg2KjZhtiqINio2LbZgdmK2LHYqtmK2YYg2YjZgdiz2KrYp9mGINmF2YjZgSAtLT4KICA8ZWxsaXBzZSBjeD0iMTAwIiBjeT0iMjQ4IiByeD0iNDYiIHJ5PSIxMCIgZmlsbD0icmdiYSgwLDAsMCwuMTIpIi8+CiAgPHBhdGggZD0iTTcwIDE0MCBRNjAgMjAwIDY2IDIzMiBMMTM0IDIzMiBRMTQwIDIwMCAxMzAgMTQwIFoiIGZpbGw9IiNiMDZlZTgiLz4KICA8cGF0aCBkPSJNNzAgMTQwIFExMDAgMTI4IDEzMCAxNDAgTDEzMCAxNTIgUTEwMCAxNDAgNzAgMTUyIFoiIGZpbGw9IiM5NjUyZDYiLz4KICA8cmVjdCB4PSI4NiIgeT0iMjI4IiB3aWR0aD0iMTAiIGhlaWdodD0iMTgiIHJ4PSI1IiBmaWxsPSIjZmZjZjllIi8+CiAgPHJlY3QgeD0iMTA0IiB5PSIyMjgiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxOCIgcng9IjUiIGZpbGw9IiNmZmNmOWUiLz4KICA8ZWxsaXBzZSBjeD0iOTEiIGN5PSIyNDkiIHJ4PSIxMCIgcnk9IjYiIGZpbGw9IiM3YTNmYzAiLz4KICA8ZWxsaXBzZSBjeD0iMTA5IiBjeT0iMjQ5IiByeD0iMTAiIHJ5PSI2IiBmaWxsPSIjN2EzZmMwIi8+CiAgPHBhdGggZD0iTTY2IDE0OCBRNDggMTcwIDUyIDE5MCIgc3Ryb2tlPSIjZmZjZjllIiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KICA8cGF0aCBkPSJNMTM0IDE0OCBRMTUyIDE3MCAxNDggMTkwIiBzdHJva2U9IiNmZmNmOWUiIHN0cm9rZS13aWR0aD0iMTIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSIvPgogIDxjaXJjbGUgY3g9IjEwMCIgY3k9IjkyIiByPSI0NiIgZmlsbD0iI2ZmY2Y5ZSIvPgogIDxwYXRoIGQ9Ik01NCA5MiBRNTIgNDAgMTAwIDM4IFExNDggNDAgMTQ2IDkyIFExNDYgNjYgMTI4IDYwIFExMzggODQgMTMwIDkyIFExMjAgNjYgMTAwIDYyIFE4MCA2NiA3MCA5MiBRNjIgODQgNzIgNjAgUTU0IDY2IDU0IDkyIFoiIGZpbGw9IiM1YjM0MTMiLz4KICA8Y2lyY2xlIGN4PSI1MiIgY3k9IjExMiIgcj0iMTYiIGZpbGw9IiM1YjM0MTMiLz4KICA8Y2lyY2xlIGN4PSIxNDgiIGN5PSIxMTIiIHI9IjE2IiBmaWxsPSIjNWIzNDEzIi8+CiAgPGNpcmNsZSBjeD0iNTIiIGN5PSIxMTIiIHI9IjciIGZpbGw9IiNlODRkOGEiLz4KICA8Y2lyY2xlIGN4PSIxNDgiIGN5PSIxMTIiIHI9IjciIGZpbGw9IiNlODRkOGEiLz4KICA8Y2lyY2xlIGN4PSI4NCIgY3k9IjkyIiByPSI2IiBmaWxsPSIjMzMyMjFhIi8+CiAgPGNpcmNsZSBjeD0iMTE2IiBjeT0iOTIiIHI9IjYiIGZpbGw9IiMzMzIyMWEiLz4KICA8Y2lyY2xlIGN4PSI4NiIgY3k9IjkwIiByPSIyIiBmaWxsPSIjZmZmIi8+CiAgPGNpcmNsZSBjeD0iMTE4IiBjeT0iOTAiIHI9IjIiIGZpbGw9IiNmZmYiLz4KICA8Y2lyY2xlIGN4PSI3MiIgY3k9IjEwNiIgcj0iNiIgZmlsbD0iI2ZmYjBiMCIgb3BhY2l0eT0iLjgiLz4KICA8Y2lyY2xlIGN4PSIxMjgiIGN5PSIxMDYiIHI9IjYiIGZpbGw9IiNmZmIwYjAiIG9wYWNpdHk9Ii44Ii8+CiAgPHBhdGggZD0iTTg4IDExMCBRMTAwIDEyMiAxMTIgMTEwIiBzdHJva2U9IiNhMzRkMmMiIHN0cm9rZS13aWR0aD0iNCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo="><img class="masha" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjYwIj4KICA8IS0tINmF2KfYtNinOiDYqNmG2Kog2LTZgtmK2Kkg2KjYqNmG2K/Yp9mG2Kkg2YjZgdiz2KrYp9mGINmI2LHYr9mKIC0tPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSIyNDgiIHJ4PSI0NiIgcnk9IjEwIiBmaWxsPSJyZ2JhKDAsMCwwLC4xMikiLz4KICA8cGF0aCBkPSJNNjQgMTM2IFE1NCAyMDAgNjIgMjM0IEwxMzggMjM0IFExNDYgMjAwIDEzNiAxMzYgUTEwMCAxMjIgNjQgMTM2IFoiIGZpbGw9IiNmZjdmYjIiLz4KICA8cGF0aCBkPSJNNjQgMTM2IFExMDAgMTIyIDEzNiAxMzYgTDEzNiAxNTAgUTEwMCAxMzYgNjQgMTUwIFoiIGZpbGw9IiNmMDUyOWIiLz4KICA8cmVjdCB4PSI4NiIgeT0iMjMwIiB3aWR0aD0iMTAiIGhlaWdodD0iMTYiIHJ4PSI1IiBmaWxsPSIjZmZkOWI4Ii8+CiAgPHJlY3QgeD0iMTA0IiB5PSIyMzAiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxNiIgcng9IjUiIGZpbGw9IiNmZmQ5YjgiLz4KICA8ZWxsaXBzZSBjeD0iOTEiIGN5PSIyNDkiIHJ4PSIxMCIgcnk9IjYiIGZpbGw9IiNjMjM1NzQiLz4KICA8ZWxsaXBzZSBjeD0iMTA5IiBjeT0iMjQ5IiByeD0iMTAiIHJ5PSI2IiBmaWxsPSIjYzIzNTc0Ii8+CiAgPHBhdGggZD0iTTY0IDE0OCBRNDQgMTY4IDUwIDE5MiIgc3Ryb2tlPSIjZmZkOWI4IiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KICA8cGF0aCBkPSJNMTM2IDE0OCBRMTU2IDE2OCAxNTAgMTkyIiBzdHJva2U9IiNmZmQ5YjgiIHN0cm9rZS13aWR0aD0iMTIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSIvPgogIDxjaXJjbGUgY3g9IjEwMCIgY3k9Ijg4IiByPSI0NCIgZmlsbD0iI2ZmZDliOCIvPgogIDxwYXRoIGQ9Ik01NCA4OCBRNTAgMzAgMTAwIDI4IFExNTAgMzAgMTQ2IDg4IEwxNDYgMTEyIFExMzAgMTI0IDEwMCAxMjQgUTcwIDEyNCA1NCAxMTIgWiIgZmlsbD0iI2ZmOWVjNiIvPgogIDxwYXRoIGQ9Ik02MiA3OCBRNzAgNDYgMTAwIDQ0IFExMzAgNDYgMTM4IDc4IFExMjAgNjIgMTAwIDYyIFE4MCA2MiA2MiA3OCBaIiBmaWxsPSIjZmZjMmRhIi8+CiAgPHBhdGggZD0iTTEzOCA2MCBMMTYwIDQ0IEwxNTIgNzIgWiIgZmlsbD0iI2ZmOWVjNiIvPgogIDxjaXJjbGUgY3g9Ijg0IiBjeT0iODgiIHI9IjYiIGZpbGw9IiMyZjRkMmEiLz4KICA8Y2lyY2xlIGN4PSIxMTYiIGN5PSI4OCIgcj0iNiIgZmlsbD0iIzJmNGQyYSIvPgogIDxjaXJjbGUgY3g9Ijg2IiBjeT0iODYiIHI9IjIiIGZpbGw9IiNmZmYiLz4KICA8Y2lyY2xlIGN4PSIxMTgiIGN5PSI4NiIgcj0iMiIgZmlsbD0iI2ZmZiIvPgogIDxjaXJjbGUgY3g9IjczIiBjeT0iMTAyIiByPSI2IiBmaWxsPSIjZmZiMGIwIiBvcGFjaXR5PSIuOCIvPgogIDxjaXJjbGUgY3g9IjEyNyIgY3k9IjEwMiIgcj0iNiIgZmlsbD0iI2ZmYjBiMCIgb3BhY2l0eT0iLjgiLz4KICA8cGF0aCBkPSJNODggMTA2IFExMDAgMTIwIDExMiAxMDYiIHN0cm9rZT0iI2EzNGQyYyIgc3Ryb2tlLXdpZHRoPSI0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg=="><img class="dora" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjYwIj4KICA8IS0tINiv2YjYsdinOiDZhdiz2KrZg9i02YHYqSDYqNi02LnYsSDZgti12YrYsSDYqNmG2Yog2YjYqNmE2YjZgdixINmI2LHYr9mKINmI2LTZhti32Kkg2LjZh9ixIC0tPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSIyNDgiIHJ4PSI0NiIgcnk9IjEwIiBmaWxsPSJyZ2JhKDAsMCwwLC4xMikiLz4KICA8cmVjdCB4PSI1OCIgeT0iMTE4IiB3aWR0aD0iMjYiIGhlaWdodD0iNjYiIHJ4PSIxMiIgZmlsbD0iI2Y1YjUzZiIvPgogIDxyZWN0IHg9IjYwIiB5PSIxMjIiIHdpZHRoPSIyMiIgaGVpZ2h0PSI4IiByeD0iNCIgZmlsbD0iI2Q5OWEyYiIvPgogIDxyZWN0IHg9IjY0IiB5PSIxNDgiIHdpZHRoPSI3MiIgaGVpZ2h0PSI2MCIgcng9IjE2IiBmaWxsPSIjZmY2ZjkxIi8+CiAgPHJlY3QgeD0iNzAiIHk9IjIwNCIgd2lkdGg9IjI2IiBoZWlnaHQ9IjMwIiByeD0iOCIgZmlsbD0iI2ZmOTE0MiIvPgogIDxyZWN0IHg9IjEwNCIgeT0iMjA0IiB3aWR0aD0iMjYiIGhlaWdodD0iMzAiIHJ4PSI4IiBmaWxsPSIjZmY5MTQyIi8+CiAgPHJlY3QgeD0iNzQiIHk9IjIzMCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjE2IiByeD0iNSIgZmlsbD0iI2ZmY2Y5ZSIvPgogIDxyZWN0IHg9IjExMiIgeT0iMjMwIiB3aWR0aD0iMTAiIGhlaWdodD0iMTYiIHJ4PSI1IiBmaWxsPSIjZmZjZjllIi8+CiAgPGVsbGlwc2UgY3g9Ijc5IiBjeT0iMjQ5IiByeD0iMTEiIHJ5PSI2IiBmaWxsPSIjZTg1NDU0Ii8+CiAgPGVsbGlwc2UgY3g9IjExNyIgY3k9IjI0OSIgcng9IjExIiByeT0iNiIgZmlsbD0iI2U4NTQ1NCIvPgogIDxwYXRoIGQ9Ik02NiAxNTIgUTQ2IDE3MiA1MiAxOTYiIHN0cm9rZT0iI2ZmY2Y5ZSIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIi8+CiAgPHBhdGggZD0iTTEzNCAxNTIgUTE1NCAxNzIgMTQ4IDE5NiIgc3Ryb2tlPSIjZmZjZjllIiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KICA8Y2lyY2xlIGN4PSIxMDAiIGN5PSI4OCIgcj0iNDQiIGZpbGw9IiNmZmNmOWUiLz4KICA8cGF0aCBkPSJNNTYgOTYgUTUyIDM2IDEwMCAzNCBRMTQ4IDM2IDE0NCA5NiBRMTQ0IDExMiAxMzggMTE4IFExNDAgODQgMTI0IDcwIFExMjggOTIgMTIwIDk2IFExMTIgNjYgMTAwIDYyIFE4OCA2NiA4MCA5NiBRNzIgOTIgNzYgNzAgUTYwIDg0IDYyIDExOCBRNTYgMTEyIDU2IDk2IFoiIGZpbGw9IiM2YjNhMTIiLz4KICA8Y2lyY2xlIGN4PSI4NCIgY3k9IjkwIiByPSI2IiBmaWxsPSIjNWEyZDBjIi8+CiAgPGNpcmNsZSBjeD0iMTE2IiBjeT0iOTAiIHI9IjYiIGZpbGw9IiM1YTJkMGMiLz4KICA8Y2lyY2xlIGN4PSI4NiIgY3k9Ijg4IiByPSIyIiBmaWxsPSIjZmZmIi8+CiAgPGNpcmNsZSBjeD0iMTE4IiBjeT0iODgiIHI9IjIiIGZpbGw9IiNmZmYiLz4KICA8Y2lyY2xlIGN4PSI3MyIgY3k9IjEwNCIgcj0iNiIgZmlsbD0iI2ZmYjBiMCIgb3BhY2l0eT0iLjgiLz4KICA8Y2lyY2xlIGN4PSIxMjciIGN5PSIxMDQiIHI9IjYiIGZpbGw9IiNmZmIwYjAiIG9wYWNpdHk9Ii44Ii8+CiAgPHBhdGggZD0iTTg2IDEwOCBRMTAwIDEyMiAxMTQgMTA4IiBzdHJva2U9IiNhMzRkMmMiIHN0cm9rZS13aWR0aD0iNCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo="><img class="teddy" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjIwIj4KICA8IS0tINin2YTYr9io2K/ZiNioINio2YjYqNmIOiDZiNin2YLZgSDYqNmK2KrZgdix2KwgLS0+CiAgPGVsbGlwc2UgY3g9IjEwMCIgY3k9IjIwOCIgcng9IjQ0IiByeT0iOSIgZmlsbD0icmdiYSgwLDAsMCwuMTIpIi8+CiAgPGVsbGlwc2UgY3g9IjEwMCIgY3k9IjE1MCIgcng9IjQ2IiByeT0iNTIiIGZpbGw9IiNhODcwM2MiLz4KICA8ZWxsaXBzZSBjeD0iMTAwIiBjeT0iMTU4IiByeD0iMjgiIHJ5PSIzNCIgZmlsbD0iI2Q5YjA3YyIvPgogIDxlbGxpcHNlIGN4PSI1OCIgY3k9IjE1MiIgcng9IjE0IiByeT0iMjYiIGZpbGw9IiNhODcwM2MiLz4KICA8ZWxsaXBzZSBjeD0iMTQyIiBjeT0iMTUyIiByeD0iMTQiIHJ5PSIyNiIgZmlsbD0iI2E4NzAzYyIvPgogIDxlbGxpcHNlIGN4PSI4MiIgY3k9IjIwMCIgcng9IjE2IiByeT0iMTAiIGZpbGw9IiM4YTVhMmIiLz4KICA8ZWxsaXBzZSBjeD0iMTE4IiBjeT0iMjAwIiByeD0iMTYiIHJ5PSIxMCIgZmlsbD0iIzhhNWEyYiIvPgogIDxjaXJjbGUgY3g9IjEwMCIgY3k9Ijc2IiByPSI0MCIgZmlsbD0iI2E4NzAzYyIvPgogIDxjaXJjbGUgY3g9IjcwIiBjeT0iNDQiIHI9IjE0IiBmaWxsPSIjYTg3MDNjIi8+CiAgPGNpcmNsZSBjeD0iMTMwIiBjeT0iNDQiIHI9IjE0IiBmaWxsPSIjYTg3MDNjIi8+CiAgPGNpcmNsZSBjeD0iNzAiIGN5PSI0NCIgcj0iNyIgZmlsbD0iI2Q5YjA3YyIvPgogIDxjaXJjbGUgY3g9IjEzMCIgY3k9IjQ0IiByPSI3IiBmaWxsPSIjZDliMDdjIi8+CiAgPGVsbGlwc2UgY3g9IjEwMCIgY3k9Ijg4IiByeD0iMTgiIHJ5PSIxMyIgZmlsbD0iI2Q5YjA3YyIvPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSI4MiIgcng9IjciIHJ5PSI1IiBmaWxsPSIjNWIzNDEzIi8+CiAgPHBhdGggZD0iTTEwMCA4OCBRMTAwIDk2IDkyIDk4IE0xMDAgODggUTEwMCA5NiAxMDggOTgiIHN0cm9rZT0iIzViMzQxMyIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSI4NCIgY3k9IjY4IiByPSI1LjUiIGZpbGw9IiMzMzIyMWEiLz4KICA8Y2lyY2xlIGN4PSIxMTYiIGN5PSI2OCIgcj0iNS41IiBmaWxsPSIjMzMyMjFhIi8+CiAgPGNpcmNsZSBjeD0iODYiIGN5PSI2NiIgcj0iMS44IiBmaWxsPSIjZmZmIi8+CiAgPGNpcmNsZSBjeD0iMTE4IiBjeT0iNjYiIHI9IjEuOCIgZmlsbD0iI2ZmZiIvPgo8L3N2Zz4K">`;
+  s.appendChild(t); s.appendChild(sub); s.appendChild(scene);
+  s.appendChild(bigBtn("نذاكر","green","📚",()=>{ speak("يلا نذاكر"); go("study"); }));
+  s.appendChild(bigBtn("نلعب","pink","🌸",()=>{ speak("يلا نلعب"); go("play"); }));
+  root.appendChild(s);
+  setTimeout(()=>speak("أهلا يا مُنايا!"), 400);
+};
+
+/* قائمة المذاكرة */
+SCREENS.study = function(root){
+  const s = el("div","screen");
+  s.appendChild(topbar("نِذَاكِر 📚"));
+  const g = el("div","menu-grid");
+  g.appendChild(bigBtn("الحروف العربية","orange","أ",()=>go("ar")));
+  g.appendChild(bigBtn("كلمات عربية","teal","🗣️",()=>go("arwords")));
+  g.appendChild(bigBtn("الأرقام من 1 لـ 100","blue","🔢",()=>go("num")));
+  g.appendChild(bigBtn("English Letters","purple","A",()=>go("en")));
+  g.appendChild(bigBtn("حساب: جمع وطرح","red","➕",()=>go("math")));
+  g.appendChild(bigBtn("حصة رسم","pink","🎨",()=>go("draw")));
+  s.appendChild(g);
+  root.appendChild(s);
+};
+
+/* شبكة الحروف العربية */
+SCREENS.ar = function(root){
+  const s = el("div","screen");
+  s.appendChild(topbar("الحروف العربية", back));
+  const g = el("div","letter-grid");
+  AR_LETTERS.forEach((L,i)=>{
+    const c = el("button","letter-cell",L[0]);
+    c.onclick = ()=>{ sndTap(); go("arletter", i); };
+    g.appendChild(c);
+  });
+  s.appendChild(g);
+  root.appendChild(s);
+};
+
+/* تفاصيل حرف عربي: نطق + كلمة + تتبع */
+SCREENS.arletter = function(root, i){
+  const L = AR_LETTERS[i];
+  const s = el("div","screen");
+  s.appendChild(topbar("حرف " + AR_LETTER_NAMES[L[0]], back));
+  const card = el("div","detail-card");
+  const gl = el("div","giant-letter",L[0]);
+  const row = el("div","word-row");
+  row.innerHTML = `<span class="em">${L[2]}</span><span>${L[1]}</span>`;
+  const sp = el("button","speak-btn","🔊");
+  sp.onclick = ()=>{ speak(AR_LETTER_NAMES[L[0]]); setTimeout(()=>speak(L[1]), 900); };
+  card.appendChild(gl); card.appendChild(row); card.appendChild(sp);
+  s.appendChild(card);
+
+  const hint = el("div","step-instr","اكتبي الحرف بصباعك فوق الخطوط ✍️");
+  s.appendChild(hint);
+  s.appendChild(makeTraceCanvas(L[0]));
+
+  const nav = el("div","navbtns");
+  const prev = el("button","","← اللي فات");
+  const next = el("button","","اللي جاي ←");
+  prev.onclick = ()=>{ if(i>0) go("arletter", i-1); };
+  next.onclick = ()=>{ if(i<AR_LETTERS.length-1) go("arletter", i+1); };
+  nav.appendChild(prev); nav.appendChild(next);
+  s.appendChild(nav);
+  root.appendChild(s);
+  setTimeout(()=>speak(AR_LETTER_NAMES[L[0]]), 300);
+};
+
+/* كانفس تتبع حرف */
+function makeTraceCanvas(letter){
+  const cv = document.createElement("canvas");
+  cv.className = "draw"; cv.width = 400; cv.height = 300;
+  const c = cv.getContext("2d");
+  function guide(){
+    c.clearRect(0,0,400,300);
+    c.font = "bold 210px 'Segoe UI', Tahoma, sans-serif";
+    c.textAlign = "center"; c.textBaseline = "middle";
+    c.strokeStyle = "#ffd3e8"; c.lineWidth = 3; c.setLineDash([10,8]);
+    c.strokeText(letter, 200, 165);
+    c.setLineDash([]);
+    c.fillStyle = "rgba(240,64,142,.08)";
+    c.fillText(letter, 200, 165);
+  }
+  guide();
+  let drawing = false, last = null;
+  function pos(e){
+    const r = cv.getBoundingClientRect();
+    const t = e.touches ? e.touches[0] : e;
+    return [ (t.clientX-r.left) * (cv.width/r.width), (t.clientY-r.top) * (cv.height/r.height) ];
+  }
+  function start(e){ drawing = true; last = pos(e); e.preventDefault(); }
+  function move(e){
+    if(!drawing) return;
+    const p = pos(e);
+    c.setLineDash([]);
+    c.strokeStyle = "#2b7fe0"; c.lineWidth = 14; c.lineCap = "round";
+    c.beginPath(); c.moveTo(last[0],last[1]); c.lineTo(p[0],p[1]); c.stroke();
+    last = p; e.preventDefault();
+  }
+  function end(){ drawing = false; }
+  cv.addEventListener("mousedown",start); cv.addEventListener("mousemove",move); window.addEventListener("mouseup",end);
+  cv.addEventListener("touchstart",start,{passive:false}); cv.addEventListener("touchmove",move,{passive:false}); cv.addEventListener("touchend",end);
+  const wrap = el("div","");
+  wrap.style.textAlign = "center";
+  const clr = el("button","", "🧽 من جديد");
+  clr.style.cssText = "font-size:20px;font-weight:bold;border:none;border-radius:16px;padding:8px 20px;background:#ffb14d;color:#fff;margin-top:8px;box-shadow:0 3px 0 rgba(0,0,0,.15);font-family:inherit;";
+  clr.onclick = ()=>{ guide(); sndTap(); };
+  wrap.appendChild(cv); wrap.appendChild(document.createElement("br")); wrap.appendChild(clr);
+  return wrap;
+}
+
+/* كلمات عربية: نسمعها ونشوفها */
+SCREENS.arwords = function(root){
+  const s = el("div","screen");
+  s.appendChild(topbar("كلمات عربية 🗣️", back));
+  const g = el("div","num-grid");
+  AR_WORDS.forEach(w=>{
+    const c = el("button","num-cell");
+    c.innerHTML = `<span class="em" style="font-size:44px">${w[1]}</span><span class="w" style="font-size:30px">${w[0]}</span>`;
+    c.onclick = ()=>{ sndTap(); speak(w[0]); };
+    g.appendChild(c);
+  });
+  s.appendChild(g);
+  root.appendChild(s);
+};
+
+/* الأرقام: دروس منفصلة 1-10 ... 91-100 */
+SCREENS.num = function(root){
+  const s = el("div","screen");
+  s.appendChild(topbar("الأرقام 🔢", back));
+  const g = el("div","lesson-grid");
+  for(let i=0;i<10;i++){
+    const a = i*10+1, b = i*10+10;
+    const btn = el("button","lesson-btn", `من ${a} لـ ${b}`);
+    btn.onclick = ()=>{ sndTap(); go("numlesson", i); };
+    g.appendChild(btn);
+  }
+  s.appendChild(g);
+  root.appendChild(s);
+};
+
+SCREENS.numlesson = function(root, i){
+  const a = i*10+1, b = i*10+10;
+  const s = el("div","screen");
+  s.appendChild(topbar(`أرقام من ${a} لـ ${b}`, back));
+  const g = el("div","num-grid");
+  for(let n=a;n<=b;n++){
+    const c = el("button","num-cell");
+    const objs = n<=10 ? "🍎".repeat(n) : "🍎".repeat(Math.min(10,n)) + (n>10 ? "…" : "");
+    c.innerHTML = `<span class="n">${n}</span><span class="w">${numToArabic(n)}</span><span class="o">${objs}</span>`;
+    c.onclick = ()=>{ sndTap(); speak(numToArabic(n)); };
+    g.appendChild(c);
+  }
+  s.appendChild(g);
+  root.appendChild(s);
+};
+
+/* الحروف الإنجليزية */
+SCREENS.en = function(root){
+  const s = el("div","screen");
+  s.appendChild(topbar("English Letters 🇬🇧", back));
+  const g = el("div","letter-grid");
+  EN_LETTERS.forEach((L,i)=>{
+    const c = el("button","letter-cell en",L[0]);
+    c.onclick = ()=>{ sndTap(); go("enletter", i); };
+    g.appendChild(c);
+  });
+  s.appendChild(g);
+  root.appendChild(s);
+};
+
+SCREENS.enletter = function(root, i){
+  const L = EN_LETTERS[i];
+  const s = el("div","screen");
+  s.appendChild(topbar("Letter " + L[0], back));
+  const card = el("div","detail-card");
+  const gl = el("div","giant-letter",L[0]+" "+L[0].toLowerCase());
+  gl.style.color = "#2b7fe0"; gl.style.fontSize = "90px";
+  const row = el("div","word-row");
+  row.innerHTML = `<span class="em">${L[2]}</span><span style="direction:ltr">${L[1]}</span>`;
+  const sp = el("button","speak-btn","🔊");
+  sp.onclick = ()=>{ speak(L[0], "en"); setTimeout(()=>speak(L[1], "en"), 800); };
+  card.appendChild(gl); card.appendChild(row); card.appendChild(sp);
+  s.appendChild(card);
+  const hint = el("div","step-instr","اكتبي الحرف بصباعك ✍️");
+  s.appendChild(hint);
+  s.appendChild(makeTraceCanvas(L[0]));
+  const nav = el("div","navbtns");
+  const prev = el("button","","← اللي فات");
+  const next = el("button","","اللي جاي ←");
+  prev.onclick = ()=>{ if(i>0) go("enletter", i-1); };
+  next.onclick = ()=>{ if(i<EN_LETTERS.length-1) go("enletter", i+1); };
+  nav.appendChild(prev); nav.appendChild(next);
+  s.appendChild(nav);
+  root.appendChild(s);
+  setTimeout(()=>speak(L[0],"en"), 300);
+};
+
+/* ---------- الحساب ---------- */
+let mathState = null;
+SCREENS.math = function(root){
+  const s = el("div","screen");
+  s.appendChild(topbar("حساب 🧮", back));
+  s.appendChild(bigBtn("جمع ➕","green","➕",()=>startMath("+")));
+  s.appendChild(bigBtn("طرح ➖","red","➖",()=>startMath("-")));
+  root.appendChild(s);
+};
+
+function startMath(op){
+  mathState = { op, q:0, score:0, total:10 };
+  go("mathq");
+}
+
+function makeQuestion(op, level){
+  // مستوى يزيد تدريجيًا
+  const max = level < 4 ? 5 : (level < 7 ? 10 : 20);
+  const form = Math.floor(Math.random()*3); // 0: a+b=?  1: a+?=c  2: ?+b=c
+  let a,b,c;
+  if(op==="+"){
+    c = 2 + Math.floor(Math.random()*(max-1));
+    a = 1 + Math.floor(Math.random()*(c-1));
+    b = c - a;
+  } else {
+    a = 2 + Math.floor(Math.random()*(max-1));
+    b = 1 + Math.floor(Math.random()*a);
+    c = a - b;
+  }
+  const sign = op==="+" ? "+" : "−";
+  let text, answer, spoken;
+  if(form===0){ text = `${a} ${sign} ${b} = ?`; answer = c; spoken = `${numToArabic(a)} ${op==="+"?"زايد":"ناقص"} ${numToArabic(b)} يساوي كام؟`; }
+  else if(form===1){ text = `${a} ${sign} ? = ${op==="+"?c:a}`; if(op==="-"){ text = `${a} ${sign} ? = ${c}`; answer = b; } else { answer = b; } spoken = `${numToArabic(a)} ${op==="+"?"زايد":"ناقص"} كام يساوي ${numToArabic(op==="+"?c:c)}؟`; }
+  else { if(op==="+"){ text = `? ${sign} ${b} = ${c}`; answer = a; spoken = `كام زائد ${numToArabic(b)} يساوي ${numToArabic(c)}؟`; } else { text = `? ${sign} ${b} = ${c}`; answer = a; spoken = `كام ناقص ${numToArabic(b)} يساوي ${numToArabic(c)}؟`; } }
+  // اختيارات
+  const opts = new Set([answer]);
+  while(opts.size<3){
+    let d = answer + (Math.floor(Math.random()*5)-2);
+    if(d>=0 && d!==answer) opts.add(d);
+  }
+  return { text, answer, spoken, opts:[...opts].sort(()=>Math.random()-.5) };
+}
+
+SCREENS.mathq = function(root){
+  const s = el("div","screen");
+  s.appendChild(topbar("حساب 🧮", ()=>go("math")));
+  const p = el("div","progress", `سؤال ${mathState.q+1} من ${mathState.total} — نجوم: ${mathState.score} ⭐`);
+  s.appendChild(p);
+  const q = makeQuestion(mathState.op, mathState.q);
+  const qd = el("div","question", q.text);
+  s.appendChild(qd);
+  const sp = el("button","speak-btn","🔊");
+  sp.onclick = ()=>speak(q.spoken);
+  s.appendChild(sp);
+  const fb = el("div","feedback","");
+  const ans = el("div","answers");
+  q.opts.forEach(o=>{
+    const b = el("button","",String(o));
+    b.onclick = ()=>{
+      if(o===q.answer){
+        sndGood(); fb.className="feedback good"; fb.textContent = ["برافو! 🎉","شاطرة أوي! 🌟","برافو عليكي! 👏"][Math.floor(Math.random()*3)];
+        mathState.score++;
+        speak("برافو!");
+        setTimeout(()=>{ mathState.q++; if(mathState.q>=mathState.total) go("mathdone"); else render("mathq"); }, 1100);
+      } else {
+        sndBad(); fb.className="feedback bad"; fb.textContent = "لأ، حاولي تاني 💪";
+        speak("حاولي تاني");
+      }
+    };
+    ans.appendChild(b);
+  });
+  s.appendChild(ans);
+  s.appendChild(fb);
+  root.appendChild(s);
+  setTimeout(()=>speak(q.spoken), 300);
+};
+
+SCREENS.mathdone = function(root){
+  const s = el("div","screen");
+  s.appendChild(topbar("خلصنا! 🎉", ()=>go("math")));
+  const stars = mathState.score >= 9 ? 3 : (mathState.score >= 7 ? 2 : (mathState.score >= 5 ? 1 : 0));
+  const card = el("div","detail-card");
+  card.innerHTML = `<div style="font-size:60px">${"⭐".repeat(stars)||"💪"}</div>
+    <div style="font-size:30px;font-weight:bold;color:#5a3d99;margin:10px">جاوبتي ${mathState.score} من ${mathState.total}</div>
+    <div style="font-size:26px;color:#f0408e;font-weight:bold">${stars===3?"ممتازة يا مُنايا! 🏆":(stars>0?"كويس أوي!":"نحاول تاني وهنكسب!")}</div>`;
+  s.appendChild(card);
+  s.appendChild(bigBtn("نلعب تاني 🔁","green","🔁",()=>go("math")));
+  root.appendChild(s);
+  sndWin();
+};
+
+/* ---------- الرسم ---------- */
+SCREENS.draw = function(root){
+  const s = el("div","screen");
+  s.appendChild(topbar("حصة رسم 🎨", back));
+  const g = el("div","lesson-grid");
+  DRAW_LESSONS.forEach((L,i)=>{
+    const btn = el("button","lesson-btn", `${L.icon} ${L.name}`);
+    btn.onclick = ()=>{ sndTap(); go("drawlesson", i); };
+    g.appendChild(btn);
+  });
+  const free = el("button","lesson-btn","🖍️ رسم حر");
+  free.style.gridColumn = "1 / -1";
+  free.onclick = ()=>{ sndTap(); go("free"); };
+  g.appendChild(free);
+  s.appendChild(g);
+  root.appendChild(s);
+};
+
+SCREENS.drawlesson = function(root, li){
+  const L = DRAW_LESSONS[li];
+  const s = el("div","screen");
+  s.appendChild(topbar("رسم " + L.name + " " + L.icon, back));
+  let step = 0;
+  const instr = el("div","step-instr","");
+  const canvasWrap = el("div","");
+  canvasWrap.style.textAlign = "center";
+  const cv = document.createElement("canvas");
+  cv.className = "draw"; cv.width = 400; cv.height = 340;
+  canvasWrap.appendChild(cv);
+  s.appendChild(instr); s.appendChild(canvasWrap);
+
+  const c = cv.getContext("2d");
+  function drawGuide(){
+    c.save();
+    c.strokeStyle = "#c9c9e8"; c.lineWidth = 3; c.setLineDash([8,7]);
+    for(let i=0;i<=step;i++) L.steps[i].d(c);
+    c.restore();
+  }
+  function showStep(){
+    instr.textContent = `خطوة ${step+1}: ${L.steps[step].t}`;
+    drawGuide();
+    speak(L.steps[step].t);
+  }
+  // رسم حر فوق الدليل
+  let drawing=false,last=null, color="#e84040";
+  function pos(e){ const r=cv.getBoundingClientRect(); const t=e.touches?e.touches[0]:e; return [(t.clientX-r.left)*(cv.width/r.width),(t.clientY-r.top)*(cv.height/r.height)]; }
+  cv.addEventListener("pointerdown",e=>{drawing=true;last=pos(e);e.preventDefault();});
+  cv.addEventListener("pointermove",e=>{ if(!drawing)return; const p=pos(e);
+    c.save(); c.setLineDash([]); c.strokeStyle=color; c.lineWidth=8; c.lineCap="round";
+    c.beginPath(); c.moveTo(last[0],last[1]); c.lineTo(p[0],p[1]); c.stroke(); c.restore();
+    last=p; e.preventDefault(); });
+  window.addEventListener("pointerup",()=>drawing=false);
+
+  // ألوان
+  const pal = el("div","palette");
+  ["#e84040","#2b7fe0","#2eb244","#f5a300","#8a4de8","#33221a","#f0408e"].forEach(col=>{
+    const sw = el("button","swatch"); sw.style.background = col;
+    sw.onclick = ()=>{ color = col; pal.querySelectorAll(".swatch").forEach(x=>x.classList.remove("sel")); sw.classList.add("sel"); sndTap(); };
+    pal.appendChild(sw);
+  });
+  s.appendChild(pal);
+
+  const bar = el("div","stepbar");
+  const next = el("button","","الخطوة الجاية ⬅");
+  const redo = el("button","","🧽 من جديد");
+  next.onclick = ()=>{
+    sndTap();
+    if(step < L.steps.length-1){ step++; showStep(); }
+    else { sndWin(); speak("برافو! رسمتي "+L.name); instr.textContent = "برافو! خلصتي الرسمة 🎉"; }
+  };
+  redo.onclick = ()=>{ sndTap(); c.clearRect(0,0,cv.width,cv.height); step=0; showStep(); };
+  bar.appendChild(next); bar.appendChild(redo);
+  s.appendChild(bar);
+  root.appendChild(s);
+  showStep();
+};
+
+/* رسم حر */
+SCREENS.free = function(root){
+  const s = el("div","screen");
+  s.appendChild(topbar("رسم حر 🖍️", back));
+  const wrap = el("div",""); wrap.style.textAlign = "center";
+  const cv = document.createElement("canvas");
+  cv.className = "draw"; cv.width = 400; cv.height = 380;
+  wrap.appendChild(cv);
+  s.appendChild(wrap);
+  const c = cv.getContext("2d");
+  let drawing=false,last=null,color="#e84040";
+  function pos(e){ const r=cv.getBoundingClientRect(); const t=e.touches?e.touches[0]:e; return [(t.clientX-r.left)*(cv.width/r.width),(t.clientY-r.top)*(cv.height/r.height)]; }
+  cv.addEventListener("pointerdown",e=>{drawing=true;last=pos(e);e.preventDefault();});
+  cv.addEventListener("pointermove",e=>{ if(!drawing)return; const p=pos(e);
+    c.strokeStyle=color; c.lineWidth=8; c.lineCap="round";
+    c.beginPath(); c.moveTo(last[0],last[1]); c.lineTo(p[0],p[1]); c.stroke();
+    last=p; e.preventDefault(); });
+  window.addEventListener("pointerup",()=>drawing=false);
+  const pal = el("div","palette");
+  ["#e84040","#2b7fe0","#2eb244","#f5a300","#8a4de8","#33221a","#f0408e","#ffffff"].forEach(col=>{
+    const sw = el("button","swatch"); sw.style.background = col;
+    sw.onclick = ()=>{ color = col; pal.querySelectorAll(".swatch").forEach(x=>x.classList.remove("sel")); sw.classList.add("sel"); sndTap(); };
+    pal.appendChild(sw);
+  });
+  s.appendChild(pal);
+  const bar = el("div","stepbar");
+  const clr = el("button","","🧽 من جديد");
+  clr.onclick = ()=>{ sndTap(); c.clearRect(0,0,cv.width,cv.height); };
+  bar.appendChild(clr);
+  s.appendChild(bar);
+  root.appendChild(s);
+};
+
+window.__back = function(){ back(); };
+
+// مُنايا وورلد — حديقة مُنايا: المستويات والألعاب
+"use strict";
+
+const LEVELS = [
+  { name:"قطفي الورد", icon:"🌸", instr:"دوسي على كل الورد!" },
+  { name:"عدي التفاح", icon:"🍎", instr:"عدي التفاح واختاري الرقم الصح" },
+  { name:"فين الفراشات؟", icon:"🦋", instr:"دوسي على الشجيرات ولاقي الفراشات المختبية" },
+  { name:"البالونات الحمرا", icon:"🎈", instr:"فرقعي البالونات الحمرا بس!" },
+  { name:"هجي «بابا»", icon:"🔤", instr:"دوسي على الحروف بالترتيب: ب، ا، ب، ا" },
+  { name:"عدي النجوم", icon:"⭐", instr:"عدي النجوم اللي في السما" },
+  { name:"فين بوبو؟", icon:"🐻", instr:"بوبو اتخبى! فين هو؟" },
+  { name:"اسقي الورد", icon:"💧", instr:"دوسي على الورد الذابل عشان يتسقى ويتفتح" }
+];
+
+function makeTeddy(){
+  const t = document.createElement("img");
+  t.src = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjIwIj4KICA8IS0tINin2YTYr9io2K/ZiNioINio2YjYqNmIOiDZiNin2YLZgSDYqNmK2KrZgdix2KwgLS0+CiAgPGVsbGlwc2UgY3g9IjEwMCIgY3k9IjIwOCIgcng9IjQ0IiByeT0iOSIgZmlsbD0icmdiYSgwLDAsMCwuMTIpIi8+CiAgPGVsbGlwc2UgY3g9IjEwMCIgY3k9IjE1MCIgcng9IjQ2IiByeT0iNTIiIGZpbGw9IiNhODcwM2MiLz4KICA8ZWxsaXBzZSBjeD0iMTAwIiBjeT0iMTU4IiByeD0iMjgiIHJ5PSIzNCIgZmlsbD0iI2Q5YjA3YyIvPgogIDxlbGxpcHNlIGN4PSI1OCIgY3k9IjE1MiIgcng9IjE0IiByeT0iMjYiIGZpbGw9IiNhODcwM2MiLz4KICA8ZWxsaXBzZSBjeD0iMTQyIiBjeT0iMTUyIiByeD0iMTQiIHJ5PSIyNiIgZmlsbD0iI2E4NzAzYyIvPgogIDxlbGxpcHNlIGN4PSI4MiIgY3k9IjIwMCIgcng9IjE2IiByeT0iMTAiIGZpbGw9IiM4YTVhMmIiLz4KICA8ZWxsaXBzZSBjeD0iMTE4IiBjeT0iMjAwIiByeD0iMTYiIHJ5PSIxMCIgZmlsbD0iIzhhNWEyYiIvPgogIDxjaXJjbGUgY3g9IjEwMCIgY3k9Ijc2IiByPSI0MCIgZmlsbD0iI2E4NzAzYyIvPgogIDxjaXJjbGUgY3g9IjcwIiBjeT0iNDQiIHI9IjE0IiBmaWxsPSIjYTg3MDNjIi8+CiAgPGNpcmNsZSBjeD0iMTMwIiBjeT0iNDQiIHI9IjE0IiBmaWxsPSIjYTg3MDNjIi8+CiAgPGNpcmNsZSBjeD0iNzAiIGN5PSI0NCIgcj0iNyIgZmlsbD0iI2Q5YjA3YyIvPgogIDxjaXJjbGUgY3g9IjEzMCIgY3k9IjQ0IiByPSI3IiBmaWxsPSIjZDliMDdjIi8+CiAgPGVsbGlwc2UgY3g9IjEwMCIgY3k9Ijg4IiByeD0iMTgiIHJ5PSIxMyIgZmlsbD0iI2Q5YjA3YyIvPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSI4MiIgcng9IjciIHJ5PSI1IiBmaWxsPSIjNWIzNDEzIi8+CiAgPHBhdGggZD0iTTEwMCA4OCBRMTAwIDk2IDkyIDk4IE0xMDAgODggUTEwMCA5NiAxMDggOTgiIHN0cm9rZT0iIzViMzQxMyIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSI4NCIgY3k9IjY4IiByPSI1LjUiIGZpbGw9IiMzMzIyMWEiLz4KICA8Y2lyY2xlIGN4PSIxMTYiIGN5PSI2OCIgcj0iNS41IiBmaWxsPSIjMzMyMjFhIi8+CiAgPGNpcmNsZSBjeD0iODYiIGN5PSI2NiIgcj0iMS44IiBmaWxsPSIjZmZmIi8+CiAgPGNpcmNsZSBjeD0iMTE4IiBjeT0iNjYiIHI9IjEuOCIgZmlsbD0iI2ZmZiIvPgo8L3N2Zz4K"; t.className = "teddy-w";
+  return t;
+}
+function makeActors(){
+  const wrap = document.createElement("div");
+  wrap.className = "actor"; wrap.style.right = "8px"; wrap.style.display = "flex"; wrap.style.alignItems = "flex-end"; wrap.style.gap = "2px";
+  wrap.innerHTML = `<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjYwIj4KICA8IS0tINmF2YbYp9mK2Kc6INio2LfZhNipINin2YTZhNi52KjYqSDigJQg2KjZhtiqINio2LbZgdmK2LHYqtmK2YYg2YjZgdiz2KrYp9mGINmF2YjZgSAtLT4KICA8ZWxsaXBzZSBjeD0iMTAwIiBjeT0iMjQ4IiByeD0iNDYiIHJ5PSIxMCIgZmlsbD0icmdiYSgwLDAsMCwuMTIpIi8+CiAgPHBhdGggZD0iTTcwIDE0MCBRNjAgMjAwIDY2IDIzMiBMMTM0IDIzMiBRMTQwIDIwMCAxMzAgMTQwIFoiIGZpbGw9IiNiMDZlZTgiLz4KICA8cGF0aCBkPSJNNzAgMTQwIFExMDAgMTI4IDEzMCAxNDAgTDEzMCAxNTIgUTEwMCAxNDAgNzAgMTUyIFoiIGZpbGw9IiM5NjUyZDYiLz4KICA8cmVjdCB4PSI4NiIgeT0iMjI4IiB3aWR0aD0iMTAiIGhlaWdodD0iMTgiIHJ4PSI1IiBmaWxsPSIjZmZjZjllIi8+CiAgPHJlY3QgeD0iMTA0IiB5PSIyMjgiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxOCIgcng9IjUiIGZpbGw9IiNmZmNmOWUiLz4KICA8ZWxsaXBzZSBjeD0iOTEiIGN5PSIyNDkiIHJ4PSIxMCIgcnk9IjYiIGZpbGw9IiM3YTNmYzAiLz4KICA8ZWxsaXBzZSBjeD0iMTA5IiBjeT0iMjQ5IiByeD0iMTAiIHJ5PSI2IiBmaWxsPSIjN2EzZmMwIi8+CiAgPHBhdGggZD0iTTY2IDE0OCBRNDggMTcwIDUyIDE5MCIgc3Ryb2tlPSIjZmZjZjllIiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KICA8cGF0aCBkPSJNMTM0IDE0OCBRMTUyIDE3MCAxNDggMTkwIiBzdHJva2U9IiNmZmNmOWUiIHN0cm9rZS13aWR0aD0iMTIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSIvPgogIDxjaXJjbGUgY3g9IjEwMCIgY3k9IjkyIiByPSI0NiIgZmlsbD0iI2ZmY2Y5ZSIvPgogIDxwYXRoIGQ9Ik01NCA5MiBRNTIgNDAgMTAwIDM4IFExNDggNDAgMTQ2IDkyIFExNDYgNjYgMTI4IDYwIFExMzggODQgMTMwIDkyIFExMjAgNjYgMTAwIDYyIFE4MCA2NiA3MCA5MiBRNjIgODQgNzIgNjAgUTU0IDY2IDU0IDkyIFoiIGZpbGw9IiM1YjM0MTMiLz4KICA8Y2lyY2xlIGN4PSI1MiIgY3k9IjExMiIgcj0iMTYiIGZpbGw9IiM1YjM0MTMiLz4KICA8Y2lyY2xlIGN4PSIxNDgiIGN5PSIxMTIiIHI9IjE2IiBmaWxsPSIjNWIzNDEzIi8+CiAgPGNpcmNsZSBjeD0iNTIiIGN5PSIxMTIiIHI9IjciIGZpbGw9IiNlODRkOGEiLz4KICA8Y2lyY2xlIGN4PSIxNDgiIGN5PSIxMTIiIHI9IjciIGZpbGw9IiNlODRkOGEiLz4KICA8Y2lyY2xlIGN4PSI4NCIgY3k9IjkyIiByPSI2IiBmaWxsPSIjMzMyMjFhIi8+CiAgPGNpcmNsZSBjeD0iMTE2IiBjeT0iOTIiIHI9IjYiIGZpbGw9IiMzMzIyMWEiLz4KICA8Y2lyY2xlIGN4PSI4NiIgY3k9IjkwIiByPSIyIiBmaWxsPSIjZmZmIi8+CiAgPGNpcmNsZSBjeD0iMTE4IiBjeT0iOTAiIHI9IjIiIGZpbGw9IiNmZmYiLz4KICA8Y2lyY2xlIGN4PSI3MiIgY3k9IjEwNiIgcj0iNiIgZmlsbD0iI2ZmYjBiMCIgb3BhY2l0eT0iLjgiLz4KICA8Y2lyY2xlIGN4PSIxMjgiIGN5PSIxMDYiIHI9IjYiIGZpbGw9IiNmZmIwYjAiIG9wYWNpdHk9Ii44Ii8+CiAgPHBhdGggZD0iTTg4IDExMCBRMTAwIDEyMiAxMTIgMTEwIiBzdHJva2U9IiNhMzRkMmMiIHN0cm9rZS13aWR0aD0iNCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=" style="height:86px"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjYwIj4KICA8IS0tINmF2KfYtNinOiDYqNmG2Kog2LTZgtmK2Kkg2KjYqNmG2K/Yp9mG2Kkg2YjZgdiz2KrYp9mGINmI2LHYr9mKIC0tPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSIyNDgiIHJ4PSI0NiIgcnk9IjEwIiBmaWxsPSJyZ2JhKDAsMCwwLC4xMikiLz4KICA8cGF0aCBkPSJNNjQgMTM2IFE1NCAyMDAgNjIgMjM0IEwxMzggMjM0IFExNDYgMjAwIDEzNiAxMzYgUTEwMCAxMjIgNjQgMTM2IFoiIGZpbGw9IiNmZjdmYjIiLz4KICA8cGF0aCBkPSJNNjQgMTM2IFExMDAgMTIyIDEzNiAxMzYgTDEzNiAxNTAgUTEwMCAxMzYgNjQgMTUwIFoiIGZpbGw9IiNmMDUyOWIiLz4KICA8cmVjdCB4PSI4NiIgeT0iMjMwIiB3aWR0aD0iMTAiIGhlaWdodD0iMTYiIHJ4PSI1IiBmaWxsPSIjZmZkOWI4Ii8+CiAgPHJlY3QgeD0iMTA0IiB5PSIyMzAiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxNiIgcng9IjUiIGZpbGw9IiNmZmQ5YjgiLz4KICA8ZWxsaXBzZSBjeD0iOTEiIGN5PSIyNDkiIHJ4PSIxMCIgcnk9IjYiIGZpbGw9IiNjMjM1NzQiLz4KICA8ZWxsaXBzZSBjeD0iMTA5IiBjeT0iMjQ5IiByeD0iMTAiIHJ5PSI2IiBmaWxsPSIjYzIzNTc0Ii8+CiAgPHBhdGggZD0iTTY0IDE0OCBRNDQgMTY4IDUwIDE5MiIgc3Ryb2tlPSIjZmZkOWI4IiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KICA8cGF0aCBkPSJNMTM2IDE0OCBRMTU2IDE2OCAxNTAgMTkyIiBzdHJva2U9IiNmZmQ5YjgiIHN0cm9rZS13aWR0aD0iMTIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSIvPgogIDxjaXJjbGUgY3g9IjEwMCIgY3k9Ijg4IiByPSI0NCIgZmlsbD0iI2ZmZDliOCIvPgogIDxwYXRoIGQ9Ik01NCA4OCBRNTAgMzAgMTAwIDI4IFExNTAgMzAgMTQ2IDg4IEwxNDYgMTEyIFExMzAgMTI0IDEwMCAxMjQgUTcwIDEyNCA1NCAxMTIgWiIgZmlsbD0iI2ZmOWVjNiIvPgogIDxwYXRoIGQ9Ik02MiA3OCBRNzAgNDYgMTAwIDQ0IFExMzAgNDYgMTM4IDc4IFExMjAgNjIgMTAwIDYyIFE4MCA2MiA2MiA3OCBaIiBmaWxsPSIjZmZjMmRhIi8+CiAgPHBhdGggZD0iTTEzOCA2MCBMMTYwIDQ0IEwxNTIgNzIgWiIgZmlsbD0iI2ZmOWVjNiIvPgogIDxjaXJjbGUgY3g9Ijg0IiBjeT0iODgiIHI9IjYiIGZpbGw9IiMyZjRkMmEiLz4KICA8Y2lyY2xlIGN4PSIxMTYiIGN5PSI4OCIgcj0iNiIgZmlsbD0iIzJmNGQyYSIvPgogIDxjaXJjbGUgY3g9Ijg2IiBjeT0iODYiIHI9IjIiIGZpbGw9IiNmZmYiLz4KICA8Y2lyY2xlIGN4PSIxMTgiIGN5PSI4NiIgcj0iMiIgZmlsbD0iI2ZmZiIvPgogIDxjaXJjbGUgY3g9IjczIiBjeT0iMTAyIiByPSI2IiBmaWxsPSIjZmZiMGIwIiBvcGFjaXR5PSIuOCIvPgogIDxjaXJjbGUgY3g9IjEyNyIgY3k9IjEwMiIgcj0iNiIgZmlsbD0iI2ZmYjBiMCIgb3BhY2l0eT0iLjgiLz4KICA8cGF0aCBkPSJNODggMTA2IFExMDAgMTIwIDExMiAxMDYiIHN0cm9rZT0iI2EzNGQyYyIgc3Ryb2tlLXdpZHRoPSI0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg==" style="height:82px"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjYwIj4KICA8IS0tINiv2YjYsdinOiDZhdiz2KrZg9i02YHYqSDYqNi02LnYsSDZgti12YrYsSDYqNmG2Yog2YjYqNmE2YjZgdixINmI2LHYr9mKINmI2LTZhti32Kkg2LjZh9ixIC0tPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSIyNDgiIHJ4PSI0NiIgcnk9IjEwIiBmaWxsPSJyZ2JhKDAsMCwwLC4xMikiLz4KICA8cmVjdCB4PSI1OCIgeT0iMTE4IiB3aWR0aD0iMjYiIGhlaWdodD0iNjYiIHJ4PSIxMiIgZmlsbD0iI2Y1YjUzZiIvPgogIDxyZWN0IHg9IjYwIiB5PSIxMjIiIHdpZHRoPSIyMiIgaGVpZ2h0PSI4IiByeD0iNCIgZmlsbD0iI2Q5OWEyYiIvPgogIDxyZWN0IHg9IjY0IiB5PSIxNDgiIHdpZHRoPSI3MiIgaGVpZ2h0PSI2MCIgcng9IjE2IiBmaWxsPSIjZmY2ZjkxIi8+CiAgPHJlY3QgeD0iNzAiIHk9IjIwNCIgd2lkdGg9IjI2IiBoZWlnaHQ9IjMwIiByeD0iOCIgZmlsbD0iI2ZmOTE0MiIvPgogIDxyZWN0IHg9IjEwNCIgeT0iMjA0IiB3aWR0aD0iMjYiIGhlaWdodD0iMzAiIHJ4PSI4IiBmaWxsPSIjZmY5MTQyIi8+CiAgPHJlY3QgeD0iNzQiIHk9IjIzMCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjE2IiByeD0iNSIgZmlsbD0iI2ZmY2Y5ZSIvPgogIDxyZWN0IHg9IjExMiIgeT0iMjMwIiB3aWR0aD0iMTAiIGhlaWdodD0iMTYiIHJ4PSI1IiBmaWxsPSIjZmZjZjllIi8+CiAgPGVsbGlwc2UgY3g9Ijc5IiBjeT0iMjQ5IiByeD0iMTEiIHJ5PSI2IiBmaWxsPSIjZTg1NDU0Ii8+CiAgPGVsbGlwc2UgY3g9IjExNyIgY3k9IjI0OSIgcng9IjExIiByeT0iNiIgZmlsbD0iI2U4NTQ1NCIvPgogIDxwYXRoIGQ9Ik02NiAxNTIgUTQ2IDE3MiA1MiAxOTYiIHN0cm9rZT0iI2ZmY2Y5ZSIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIi8+CiAgPHBhdGggZD0iTTEzNCAxNTIgUTE1NCAxNzIgMTQ4IDE5NiIgc3Ryb2tlPSIjZmZjZjllIiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KICA8Y2lyY2xlIGN4PSIxMDAiIGN5PSI4OCIgcj0iNDQiIGZpbGw9IiNmZmNmOWUiLz4KICA8cGF0aCBkPSJNNTYgOTYgUTUyIDM2IDEwMCAzNCBRMTQ4IDM2IDE0NCA5NiBRMTQ0IDExMiAxMzggMTE4IFExNDAgODQgMTI0IDcwIFExMjggOTIgMTIwIDk2IFExMTIgNjYgMTAwIDYyIFE4OCA2NiA4MCA5NiBRNzIgOTIgNzYgNzAgUTYwIDg0IDYyIDExOCBRNTYgMTEyIDU2IDk2IFoiIGZpbGw9IiM2YjNhMTIiLz4KICA8Y2lyY2xlIGN4PSI4NCIgY3k9IjkwIiByPSI2IiBmaWxsPSIjNWEyZDBjIi8+CiAgPGNpcmNsZSBjeD0iMTE2IiBjeT0iOTAiIHI9IjYiIGZpbGw9IiM1YTJkMGMiLz4KICA8Y2lyY2xlIGN4PSI4NiIgY3k9Ijg4IiByPSIyIiBmaWxsPSIjZmZmIi8+CiAgPGNpcmNsZSBjeD0iMTE4IiBjeT0iODgiIHI9IjIiIGZpbGw9IiNmZmYiLz4KICA8Y2lyY2xlIGN4PSI3MyIgY3k9IjEwNCIgcj0iNiIgZmlsbD0iI2ZmYjBiMCIgb3BhY2l0eT0iLjgiLz4KICA8Y2lyY2xlIGN4PSIxMjciIGN5PSIxMDQiIHI9IjYiIGZpbGw9IiNmZmIwYjAiIG9wYWNpdHk9Ii44Ii8+CiAgPHBhdGggZD0iTTg2IDEwOCBRMTAwIDEyMiAxMTQgMTA4IiBzdHJva2U9IiNhMzRkMmMiIHN0cm9rZS13aWR0aD0iNCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=" style="height:82px">`;
+  return wrap;
+}
+
+/* سقالة لعبة: ترجع stage و msg و win */
+function gameScaffold(root, li){
+  const L = LEVELS[li];
+  const s = el("div","screen");
+  s.appendChild(topbar(`مستوى ${li+1}: ${L.name}`, ()=>go("map")));
+  const msg = el("div","game-msg", L.instr);
+  s.appendChild(msg);
+  const stage = el("div","stage");
+  stage.appendChild(makeTeddy());
+  stage.appendChild(makeActors());
+  s.appendChild(stage);
+  root.appendChild(s);
+  speak(L.instr);
+  let mistakes = 0, done = false;
+  function win(){
+    if(done) return; done = true;
+    const stars = mistakes===0 ? 3 : (mistakes<=2 ? 2 : 1);
+    const prev = gameStars(li+1);
+    if(stars > prev){ prog.stars["g"+(li+1)] = stars; saveProg(prog); }
+    sndWin();
+    stage.querySelector(".teddy-w").classList.add("happy");
+    speak("برافو يا مُنايا!");
+    const ov = el("div","win-overlay");
+    ov.innerHTML = `<div class="big">برافو يا مُنايا! 🎉</div><div class="st">${"⭐".repeat(stars)}</div>`;
+    const next = el("button","nextbtn", li+1 < LEVELS.length ? "المستوى اللي بعده ⬅" : "خلصنا كل المستويات! 🏆");
+    next.onclick = ()=>{ sndTap(); if(li+1 < LEVELS.length) go("game", li+1); else go("map"); };
+    const again = el("button","nextbtn","نلعب تاني 🔁");
+    again.style.background = "linear-gradient(180deg,#5db6ff,#2b7fe0)";
+    again.onclick = ()=>{ sndTap(); go("game", li); };
+    ov.appendChild(next); ov.appendChild(again);
+    stage.appendChild(ov);
+  }
+  return { stage, msg, win, bump:()=>{ mistakes++; sndBad(); }, done:()=>done };
+}
+
+function randPos(stage, w, h, padTop){
+  const W = stage.clientWidth || 400, H = stage.clientHeight || 400;
+  return [ 20 + Math.random()*(W-130), (padTop||30) + Math.random()*((h||H-170)- (padTop||30)) ];
+}
+
+/* الخريطة */
+SCREENS.map = function(root){
+  const s = el("div","screen");
+  s.appendChild(topbar("حديقة مُنايا 🌳", home));
+  const path = el("div","map-path");
+  LEVELS.forEach((L,i)=>{
+    const n = i+1;
+    const row = el("div","map-row");
+    if(i%2===0) row.style.flexDirection = "row-reverse";
+    const node = el("button","level-node" + (levelUnlocked(n)?"":" locked"));
+    const st = gameStars(n);
+    node.innerHTML = `${L.icon}<span class="st">${st? "⭐".repeat(st) : (levelUnlocked(n)?"":"🔒")}</span>`;
+    if(levelUnlocked(n)) node.onclick = ()=>{ sndTap(); go("game", i); };
+    else node.onclick = ()=>{ sndBad(); speak("لازم تخلصي المستوى اللي قبله الأول"); };
+    row.appendChild(node);
+    const label = el("div","", L.name);
+    label.style.cssText = "font-size:20px;font-weight:bold;color:#5a3d99;background:#fff;border-radius:14px;padding:6px 14px;box-shadow:0 3px 0 rgba(0,0,0,.1)";
+    row.appendChild(label);
+    path.appendChild(row);
+  });
+  // بوبو واقف جنب الطريق
+  const t = document.createElement("img");
+  t.src = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjIwIj4KICA8IS0tINin2YTYr9io2K/ZiNioINio2YjYqNmIOiDZiNin2YLZgSDYqNmK2KrZgdix2KwgLS0+CiAgPGVsbGlwc2UgY3g9IjEwMCIgY3k9IjIwOCIgcng9IjQ0IiByeT0iOSIgZmlsbD0icmdiYSgwLDAsMCwuMTIpIi8+CiAgPGVsbGlwc2UgY3g9IjEwMCIgY3k9IjE1MCIgcng9IjQ2IiByeT0iNTIiIGZpbGw9IiNhODcwM2MiLz4KICA8ZWxsaXBzZSBjeD0iMTAwIiBjeT0iMTU4IiByeD0iMjgiIHJ5PSIzNCIgZmlsbD0iI2Q5YjA3YyIvPgogIDxlbGxpcHNlIGN4PSI1OCIgY3k9IjE1MiIgcng9IjE0IiByeT0iMjYiIGZpbGw9IiNhODcwM2MiLz4KICA8ZWxsaXBzZSBjeD0iMTQyIiBjeT0iMTUyIiByeD0iMTQiIHJ5PSIyNiIgZmlsbD0iI2E4NzAzYyIvPgogIDxlbGxpcHNlIGN4PSI4MiIgY3k9IjIwMCIgcng9IjE2IiByeT0iMTAiIGZpbGw9IiM4YTVhMmIiLz4KICA8ZWxsaXBzZSBjeD0iMTE4IiBjeT0iMjAwIiByeD0iMTYiIHJ5PSIxMCIgZmlsbD0iIzhhNWEyYiIvPgogIDxjaXJjbGUgY3g9IjEwMCIgY3k9Ijc2IiByPSI0MCIgZmlsbD0iI2E4NzAzYyIvPgogIDxjaXJjbGUgY3g9IjcwIiBjeT0iNDQiIHI9IjE0IiBmaWxsPSIjYTg3MDNjIi8+CiAgPGNpcmNsZSBjeD0iMTMwIiBjeT0iNDQiIHI9IjE0IiBmaWxsPSIjYTg3MDNjIi8+CiAgPGNpcmNsZSBjeD0iNzAiIGN5PSI0NCIgcj0iNyIgZmlsbD0iI2Q5YjA3YyIvPgogIDxjaXJjbGUgY3g9IjEzMCIgY3k9IjQ0IiByPSI3IiBmaWxsPSIjZDliMDdjIi8+CiAgPGVsbGlwc2UgY3g9IjEwMCIgY3k9Ijg4IiByeD0iMTgiIHJ5PSIxMyIgZmlsbD0iI2Q5YjA3YyIvPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSI4MiIgcng9IjciIHJ5PSI1IiBmaWxsPSIjNWIzNDEzIi8+CiAgPHBhdGggZD0iTTEwMCA4OCBRMTAwIDk2IDkyIDk4IE0xMDAgODggUTEwMCA5NiAxMDggOTgiIHN0cm9rZT0iIzViMzQxMyIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSI4NCIgY3k9IjY4IiByPSI1LjUiIGZpbGw9IiMzMzIyMWEiLz4KICA8Y2lyY2xlIGN4PSIxMTYiIGN5PSI2OCIgcj0iNS41IiBmaWxsPSIjMzMyMjFhIi8+CiAgPGNpcmNsZSBjeD0iODYiIGN5PSI2NiIgcj0iMS44IiBmaWxsPSIjZmZmIi8+CiAgPGNpcmNsZSBjeD0iMTE4IiBjeT0iNjYiIHI9IjEuOCIgZmlsbD0iI2ZmZiIvPgo8L3N2Zz4K"; t.className = "map-side";
+  path.children[2].appendChild(t);
+  s.appendChild(path);
+  root.appendChild(s);
+};
+
+/* الألعاب */
+SCREENS.game = function(root, li){
+  ({0:game1,1:game2,2:game3,3:game4,4:game5,5:game6,6:game7,7:game8}[li])(root, li);
+};
+
+/* 1: قطفي الورد */
+function game1(root, li){
+  const g = gameScaffold(root, li);
+  const N = 5; let got = 0;
+  for(let i=0;i<N;i++){
+    const f = document.createElement("button");
+    f.className = "tapitem"; f.textContent = "🌸";
+    const [x,y] = randPos(g.stage);
+    f.style.left = x+"px"; f.style.top = y+"px";
+    f.onclick = ()=>{
+      if(f.dataset.got) return;
+      f.dataset.got = 1; sndGood();
+      f.style.transform = "scale(1.4)"; f.style.opacity = ".35";
+      got++; g.msg.textContent = `قطفتي ${got} من ${N} 🌸`;
+      if(got>=N) setTimeout(g.win, 500);
+    };
+    g.stage.appendChild(f);
+  }
+}
+
+/* 2: عدّي التفاح */
+function game2(root, li){
+  const g = gameScaffold(root, li);
+  const N = 3 + Math.floor(Math.random()*6); // 3-8
+  for(let i=0;i<N;i++){
+    const a = document.createElement("div");
+    a.className = "tapitem"; a.textContent = "🍎"; a.style.cursor = "default";
+    const [x,y] = randPos(g.stage, 0, 0, 20);
+    a.style.left = x+"px"; a.style.top = y+"px";
+    g.stage.appendChild(a);
+  }
+  const ans = el("div","answers");
+  ans.style.position = "relative"; ans.style.zIndex = "4";
+  const opts = new Set([N]);
+  while(opts.size<3){ const d = N + (Math.floor(Math.random()*5)-2); if(d>0 && d!==N) opts.add(d); }
+  [...opts].sort(()=>Math.random()-.5).forEach(o=>{
+    const b = el("button","",String(o));
+    b.onclick = ()=>{
+      if(o===N){ sndGood(); g.msg.textContent = "صح! 🍎"; setTimeout(g.win, 400); }
+      else { g.bump(); g.msg.textContent = "لأ، عدي تاني!"; speak("عدي تاني"); }
+    };
+    ans.appendChild(b);
+  });
+  g.stage.parentElement.appendChild(ans);
+}
+
+/* 3: فين الفراشات */
+function game3(root, li){
+  const g = gameScaffold(root, li);
+  const N = 4; let found = 0;
+  const bushes = ["🌳","🌲","🌴","🌳"];
+  for(let i=0;i<N;i++){
+    const bush = document.createElement("button");
+    bush.className = "tapitem"; bush.textContent = bushes[i]; bush.style.fontSize = "64px";
+    const [x,y] = randPos(g.stage, 0, 0, 40);
+    bush.style.left = x+"px"; bush.style.top = y+"px";
+    const bf = document.createElement("div");
+    bf.textContent = "🦋"; bf.style.cssText = "position:absolute;font-size:34px;opacity:0;transition:all .5s;left:12px;top:-24px;pointer-events:none";
+    bush.appendChild(bf);
+    bush.onclick = ()=>{
+      if(bush.dataset.open) return;
+      bush.dataset.open = 1; sndGood();
+      bf.style.opacity = "1"; bf.style.transform = "translateY(-26px)";
+      found++; g.msg.textContent = `لقيتي ${found} من ${N} 🦋`;
+      if(found>=N) setTimeout(g.win, 600);
+    };
+    g.stage.appendChild(bush);
+  }
+}
+
+/* 4: البالونات الحمرا */
+function game4(root, li){
+  const g = gameScaffold(root, li);
+  const reds = 5, others = 4; let popped = 0;
+  const othersEm = ["🔵","🟡","🟢","🟣"];
+  const items = [];
+  for(let i=0;i<reds;i++) items.push("🔴");
+  for(let i=0;i<others;i++) items.push(othersEm[i]);
+  items.sort(()=>Math.random()-.5).forEach((col,i)=>{
+    const b = document.createElement("button");
+    b.className = "tapitem"; b.textContent = col;
+    b.style.fontSize = "54px";
+    const [x,y] = randPos(g.stage);
+    b.style.left = x+"px"; b.style.top = y+"px";
+    b.style.animation = `sway ${2.4+i*.3}s ease-in-out infinite`;
+    b.onclick = ()=>{
+      if(b.dataset.popped) return;
+      if(col==="🔴"){
+        b.dataset.popped = 1; sndGood();
+        b.textContent = "💥"; b.style.pointerEvents = "none";
+        setTimeout(()=>b.style.opacity = "0", 350);
+        popped++; g.msg.textContent = `فرقعتي ${popped} من ${reds} 🎈`;
+        if(popped>=reds) setTimeout(g.win, 600);
+      } else {
+        g.bump(); g.msg.textContent = "لأ! الحمرا بس 🔴"; speak("الحمرا بس");
+      }
+    };
+    g.stage.appendChild(b);
+  });
+}
+
+/* 5: هجّي بابا */
+function game5(root, li){
+  const g = gameScaffold(root, li);
+  const target = ["ب","ا","ب","ا"];
+  let idx = 0;
+  g.msg.textContent = "دوسي على الحروف بالترتيب عشان نكتب «بابا»";
+  const letters = ["ب","ا","ب","ا","م","ن","ت","س"].sort(()=>Math.random()-.5);
+  const word = el("div","question","_ _ _ _");
+  word.style.fontSize = "44px";
+  g.stage.parentElement.insertBefore(word, g.stage.nextSibling);
+  function updateWord(){
+    let w = "";
+    for(let i=0;i<4;i++) w += (i<idx? target[i] : "_") + " ";
+    word.textContent = w.trim();
+  }
+  letters.forEach(ch=>{
+    const b = document.createElement("button");
+    b.className = "tapitem"; b.textContent = ch;
+    b.style.cssText += ";background:#fff;border-radius:50%;width:66px;height:66px;font-size:34px;font-weight:bold;color:#2b7fe0;box-shadow:0 4px 0 rgba(0,0,0,.15)";
+    const [x,y] = randPos(g.stage);
+    b.style.left = x+"px"; b.style.top = y+"px";
+    b.onclick = ()=>{
+      if(g.done()) return;
+      if(ch === target[idx]){
+        sndGood(); speak(ch==="ا"?"ألف":"باء");
+        idx++; updateWord();
+        b.style.opacity = ".3"; b.style.pointerEvents = "none";
+        if(idx>=4){ g.msg.textContent = "بابا! 👨"; speak("بابا! برافو!"); setTimeout(g.win, 800); }
+      } else {
+        g.bump(); speak("لأ، دوسي على " + (target[idx]==="ا"?"ألف":"باء"));
+        g.msg.textContent = "مش ده الحرف! جربي: " + target[idx];
+      }
+    };
+    g.stage.appendChild(b);
+  });
+  updateWord();
+}
+
+/* 6: عدّي النجوم */
+function game6(root, li){
+  const g = gameScaffold(root, li);
+  g.stage.style.background = "linear-gradient(180deg,#1a1a4e 0%, #3a2a6e 100%)";
+  const N = 4 + Math.floor(Math.random()*6); // 4-9
+  const moon = document.createElement("div");
+  moon.textContent = "🌙"; moon.style.cssText = "position:absolute;top:14px;right:18px;font-size:44px";
+  g.stage.appendChild(moon);
+  for(let i=0;i<N;i++){
+    const st = document.createElement("div");
+    st.className = "tapitem"; st.textContent = "⭐"; st.style.cursor = "default"; st.style.fontSize = "34px";
+    const [x,y] = randPos(g.stage, 0, 0, 30);
+    st.style.left = x+"px"; st.style.top = y+"px";
+    g.stage.appendChild(st);
+  }
+  const ans = el("div","answers");
+  const opts = new Set([N]);
+  while(opts.size<3){ const d = N + (Math.floor(Math.random()*5)-2); if(d>0 && d!==N) opts.add(d); }
+  [...opts].sort(()=>Math.random()-.5).forEach(o=>{
+    const b = el("button","",String(o));
+    b.onclick = ()=>{
+      if(o===N){ sndGood(); g.msg.textContent = "صح! ⭐"; setTimeout(g.win, 400); }
+      else { g.bump(); g.msg.textContent = "عدي تاني بتؤدة"; }
+    };
+    ans.appendChild(b);
+  });
+  g.stage.parentElement.appendChild(ans);
+}
+
+/* 7: فين بوبو؟ */
+function game7(root, li){
+  const g = gameScaffold(root, li);
+  g.stage.querySelector(".teddy-w").style.display = "none";
+  const hideAt = Math.floor(Math.random()*3);
+  const bushes = [];
+  for(let i=0;i<3;i++){
+    const bush = document.createElement("button");
+    bush.className = "tapitem"; bush.textContent = "🌳"; bush.style.fontSize = "72px";
+    bush.style.left = (8 + i*32) + "%"; bush.style.top = "38%";
+    bushes.push(bush);
+    g.stage.appendChild(bush);
+  }
+  const teddyPeek = document.createElement("img");
+  teddyPeek.src = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjIwIj4KICA8IS0tINin2YTYr9io2K/ZiNioINio2YjYqNmIOiDZiNin2YLZgSDYqNmK2KrZgdix2KwgLS0+CiAgPGVsbGlwc2UgY3g9IjEwMCIgY3k9IjIwOCIgcng9IjQ0IiByeT0iOSIgZmlsbD0icmdiYSgwLDAsMCwuMTIpIi8+CiAgPGVsbGlwc2UgY3g9IjEwMCIgY3k9IjE1MCIgcng9IjQ2IiByeT0iNTIiIGZpbGw9IiNhODcwM2MiLz4KICA8ZWxsaXBzZSBjeD0iMTAwIiBjeT0iMTU4IiByeD0iMjgiIHJ5PSIzNCIgZmlsbD0iI2Q5YjA3YyIvPgogIDxlbGxpcHNlIGN4PSI1OCIgY3k9IjE1MiIgcng9IjE0IiByeT0iMjYiIGZpbGw9IiNhODcwM2MiLz4KICA8ZWxsaXBzZSBjeD0iMTQyIiBjeT0iMTUyIiByeD0iMTQiIHJ5PSIyNiIgZmlsbD0iI2E4NzAzYyIvPgogIDxlbGxpcHNlIGN4PSI4MiIgY3k9IjIwMCIgcng9IjE2IiByeT0iMTAiIGZpbGw9IiM4YTVhMmIiLz4KICA8ZWxsaXBzZSBjeD0iMTE4IiBjeT0iMjAwIiByeD0iMTYiIHJ5PSIxMCIgZmlsbD0iIzhhNWEyYiIvPgogIDxjaXJjbGUgY3g9IjEwMCIgY3k9Ijc2IiByPSI0MCIgZmlsbD0iI2E4NzAzYyIvPgogIDxjaXJjbGUgY3g9IjcwIiBjeT0iNDQiIHI9IjE0IiBmaWxsPSIjYTg3MDNjIi8+CiAgPGNpcmNsZSBjeD0iMTMwIiBjeT0iNDQiIHI9IjE0IiBmaWxsPSIjYTg3MDNjIi8+CiAgPGNpcmNsZSBjeD0iNzAiIGN5PSI0NCIgcj0iNyIgZmlsbD0iI2Q5YjA3YyIvPgogIDxjaXJjbGUgY3g9IjEzMCIgY3k9IjQ0IiByPSI3IiBmaWxsPSIjZDliMDdjIi8+CiAgPGVsbGlwc2UgY3g9IjEwMCIgY3k9Ijg4IiByeD0iMTgiIHJ5PSIxMyIgZmlsbD0iI2Q5YjA3YyIvPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSI4MiIgcng9IjciIHJ5PSI1IiBmaWxsPSIjNWIzNDEzIi8+CiAgPHBhdGggZD0iTTEwMCA4OCBRMTAwIDk2IDkyIDk4IE0xMDAgODggUTEwMCA5NiAxMDggOTgiIHN0cm9rZT0iIzViMzQxMyIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSI4NCIgY3k9IjY4IiByPSI1LjUiIGZpbGw9IiMzMzIyMWEiLz4KICA8Y2lyY2xlIGN4PSIxMTYiIGN5PSI2OCIgcj0iNS41IiBmaWxsPSIjMzMyMjFhIi8+CiAgPGNpcmNsZSBjeD0iODYiIGN5PSI2NiIgcj0iMS44IiBmaWxsPSIjZmZmIi8+CiAgPGNpcmNsZSBjeD0iMTE4IiBjeT0iNjYiIHI9IjEuOCIgZmlsbD0iI2ZmZiIvPgo8L3N2Zz4K";
+  teddyPeek.style.cssText = `position:absolute;height:74px;transition:opacity .6s;left:${8 + hideAt*32 + 4}%;top:30%`;
+  g.stage.appendChild(teddyPeek);
+  g.msg.textContent = "بوبو بيتخبى... بصي كويس! 👀";
+  speak("بوبو بيتخبى، بصي كويس");
+  setTimeout(()=>{
+    teddyPeek.style.opacity = "0";
+    g.msg.textContent = "فين بوبو؟ دوسي على الشجيرة!";
+    bushes.forEach((bush,i)=>{
+      bush.onclick = ()=>{
+        if(i===hideAt){
+          sndGood(); teddyPeek.style.opacity = "1";
+          g.msg.textContent = "لقيتيه! 🐻"; speak("لقيتي بوبو!");
+          setTimeout(g.win, 700);
+        } else {
+          g.bump(); g.msg.textContent = "مش هنا! دوّري تاني 🌳";
+        }
+      };
+    });
+  }, 2200);
+}
+
+/* 8: اسقي الورد */
+function game8(root, li){
+  const g = gameScaffold(root, li);
+  const N = 5; let watered = 0;
+  for(let i=0;i<N;i++){
+    const f = document.createElement("button");
+    f.className = "tapitem"; f.textContent = "🥀"; f.style.fontSize = "52px";
+    const [x,y] = randPos(g.stage);
+    f.style.left = x+"px"; f.style.top = y+"px";
+    f.onclick = ()=>{
+      if(f.dataset.w) return;
+      f.dataset.w = 1; sndGood();
+      f.textContent = "💧"; speak("مية");
+      setTimeout(()=>{ f.textContent = "🌸"; }, 400);
+      watered++; g.msg.textContent = `سقيتي ${watered} من ${N} 💧`;
+      if(watered>=N) setTimeout(g.win, 900);
+    };
+    g.stage.appendChild(f);
+  }
+}
+
+// منايا وورلد — بيت الباربي (v1.1)
+"use strict";
+
+/* سقالة نشاط في البيت */
+function houseScaffold(root, title, instr){
+  const s = el("div","screen");
+  s.appendChild(topbar(title, ()=>go("house")));
+  const msg = el("div","game-msg", instr);
+  s.appendChild(msg);
+  const stage = el("div","stage");
+  stage.style.background = "linear-gradient(180deg,#ffe3f1 0%, #fff3e2 60%, #ffe9d2 100%)";
+  stage.appendChild(makeTeddy());
+  const girls = document.createElement("div");
+  girls.className = "actor"; girls.style.right = "8px"; girls.style.display = "flex"; girls.style.alignItems = "flex-end"; girls.style.gap = "2px";
+  girls.innerHTML = `<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjYwIj4KICA8IS0tINmF2KfYtNinOiDYqNmG2Kog2LTZgtmK2Kkg2KjYqNmG2K/Yp9mG2Kkg2YjZgdiz2KrYp9mGINmI2LHYr9mKIC0tPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSIyNDgiIHJ4PSI0NiIgcnk9IjEwIiBmaWxsPSJyZ2JhKDAsMCwwLC4xMikiLz4KICA8cGF0aCBkPSJNNjQgMTM2IFE1NCAyMDAgNjIgMjM0IEwxMzggMjM0IFExNDYgMjAwIDEzNiAxMzYgUTEwMCAxMjIgNjQgMTM2IFoiIGZpbGw9IiNmZjdmYjIiLz4KICA8cGF0aCBkPSJNNjQgMTM2IFExMDAgMTIyIDEzNiAxMzYgTDEzNiAxNTAgUTEwMCAxMzYgNjQgMTUwIFoiIGZpbGw9IiNmMDUyOWIiLz4KICA8cmVjdCB4PSI4NiIgeT0iMjMwIiB3aWR0aD0iMTAiIGhlaWdodD0iMTYiIHJ4PSI1IiBmaWxsPSIjZmZkOWI4Ii8+CiAgPHJlY3QgeD0iMTA0IiB5PSIyMzAiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxNiIgcng9IjUiIGZpbGw9IiNmZmQ5YjgiLz4KICA8ZWxsaXBzZSBjeD0iOTEiIGN5PSIyNDkiIHJ4PSIxMCIgcnk9IjYiIGZpbGw9IiNjMjM1NzQiLz4KICA8ZWxsaXBzZSBjeD0iMTA5IiBjeT0iMjQ5IiByeD0iMTAiIHJ5PSI2IiBmaWxsPSIjYzIzNTc0Ii8+CiAgPHBhdGggZD0iTTY0IDE0OCBRNDQgMTY4IDUwIDE5MiIgc3Ryb2tlPSIjZmZkOWI4IiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KICA8cGF0aCBkPSJNMTM2IDE0OCBRMTU2IDE2OCAxNTAgMTkyIiBzdHJva2U9IiNmZmQ5YjgiIHN0cm9rZS13aWR0aD0iMTIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSIvPgogIDxjaXJjbGUgY3g9IjEwMCIgY3k9Ijg4IiByPSI0NCIgZmlsbD0iI2ZmZDliOCIvPgogIDxwYXRoIGQ9Ik01NCA4OCBRNTAgMzAgMTAwIDI4IFExNTAgMzAgMTQ2IDg4IEwxNDYgMTEyIFExMzAgMTI0IDEwMCAxMjQgUTcwIDEyNCA1NCAxMTIgWiIgZmlsbD0iI2ZmOWVjNiIvPgogIDxwYXRoIGQ9Ik02MiA3OCBRNzAgNDYgMTAwIDQ0IFExMzAgNDYgMTM4IDc4IFExMjAgNjIgMTAwIDYyIFE4MCA2MiA2MiA3OCBaIiBmaWxsPSIjZmZjMmRhIi8+CiAgPHBhdGggZD0iTTEzOCA2MCBMMTYwIDQ0IEwxNTIgNzIgWiIgZmlsbD0iI2ZmOWVjNiIvPgogIDxjaXJjbGUgY3g9Ijg0IiBjeT0iODgiIHI9IjYiIGZpbGw9IiMyZjRkMmEiLz4KICA8Y2lyY2xlIGN4PSIxMTYiIGN5PSI4OCIgcj0iNiIgZmlsbD0iIzJmNGQyYSIvPgogIDxjaXJjbGUgY3g9Ijg2IiBjeT0iODYiIHI9IjIiIGZpbGw9IiNmZmYiLz4KICA8Y2lyY2xlIGN4PSIxMTgiIGN5PSI4NiIgcj0iMiIgZmlsbD0iI2ZmZiIvPgogIDxjaXJjbGUgY3g9IjczIiBjeT0iMTAyIiByPSI2IiBmaWxsPSIjZmZiMGIwIiBvcGFjaXR5PSIuOCIvPgogIDxjaXJjbGUgY3g9IjEyNyIgY3k9IjEwMiIgcj0iNiIgZmlsbD0iI2ZmYjBiMCIgb3BhY2l0eT0iLjgiLz4KICA8cGF0aCBkPSJNODggMTA2IFExMDAgMTIwIDExMiAxMDYiIHN0cm9rZT0iI2EzNGQyYyIgc3Ryb2tlLXdpZHRoPSI0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg==" style="height:82px"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjYwIj4KICA8IS0tINiv2YjYsdinOiDZhdiz2KrZg9i02YHYqSDYqNi02LnYsSDZgti12YrYsSDYqNmG2Yog2YjYqNmE2YjZgdixINmI2LHYr9mKINmI2LTZhti32Kkg2LjZh9ixIC0tPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSIyNDgiIHJ4PSI0NiIgcnk9IjEwIiBmaWxsPSJyZ2JhKDAsMCwwLC4xMikiLz4KICA8cmVjdCB4PSI1OCIgeT0iMTE4IiB3aWR0aD0iMjYiIGhlaWdodD0iNjYiIHJ4PSIxMiIgZmlsbD0iI2Y1YjUzZiIvPgogIDxyZWN0IHg9IjYwIiB5PSIxMjIiIHdpZHRoPSIyMiIgaGVpZ2h0PSI4IiByeD0iNCIgZmlsbD0iI2Q5OWEyYiIvPgogIDxyZWN0IHg9IjY0IiB5PSIxNDgiIHdpZHRoPSI3MiIgaGVpZ2h0PSI2MCIgcng9IjE2IiBmaWxsPSIjZmY2ZjkxIi8+CiAgPHJlY3QgeD0iNzAiIHk9IjIwNCIgd2lkdGg9IjI2IiBoZWlnaHQ9IjMwIiByeD0iOCIgZmlsbD0iI2ZmOTE0MiIvPgogIDxyZWN0IHg9IjEwNCIgeT0iMjA0IiB3aWR0aD0iMjYiIGhlaWdodD0iMzAiIHJ4PSI4IiBmaWxsPSIjZmY5MTQyIi8+CiAgPHJlY3QgeD0iNzQiIHk9IjIzMCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjE2IiByeD0iNSIgZmlsbD0iI2ZmY2Y5ZSIvPgogIDxyZWN0IHg9IjExMiIgeT0iMjMwIiB3aWR0aD0iMTAiIGhlaWdodD0iMTYiIHJ4PSI1IiBmaWxsPSIjZmZjZjllIi8+CiAgPGVsbGlwc2UgY3g9Ijc5IiBjeT0iMjQ5IiByeD0iMTEiIHJ5PSI2IiBmaWxsPSIjZTg1NDU0Ii8+CiAgPGVsbGlwc2UgY3g9IjExNyIgY3k9IjI0OSIgcng9IjExIiByeT0iNiIgZmlsbD0iI2U4NTQ1NCIvPgogIDxwYXRoIGQ9Ik02NiAxNTIgUTQ2IDE3MiA1MiAxOTYiIHN0cm9rZT0iI2ZmY2Y5ZSIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIi8+CiAgPHBhdGggZD0iTTEzNCAxNTIgUTE1NCAxNzIgMTQ4IDE5NiIgc3Ryb2tlPSIjZmZjZjllIiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KICA8Y2lyY2xlIGN4PSIxMDAiIGN5PSI4OCIgcj0iNDQiIGZpbGw9IiNmZmNmOWUiLz4KICA8cGF0aCBkPSJNNTYgOTYgUTUyIDM2IDEwMCAzNCBRMTQ4IDM2IDE0NCA5NiBRMTQ0IDExMiAxMzggMTE4IFExNDAgODQgMTI0IDcwIFExMjggOTIgMTIwIDk2IFExMTIgNjYgMTAwIDYyIFE4OCA2NiA4MCA5NiBRNzIgOTIgNzYgNzAgUTYwIDg0IDYyIDExOCBRNTYgMTEyIDU2IDk2IFoiIGZpbGw9IiM2YjNhMTIiLz4KICA8Y2lyY2xlIGN4PSI4NCIgY3k9IjkwIiByPSI2IiBmaWxsPSIjNWEyZDBjIi8+CiAgPGNpcmNsZSBjeD0iMTE2IiBjeT0iOTAiIHI9IjYiIGZpbGw9IiM1YTJkMGMiLz4KICA8Y2lyY2xlIGN4PSI4NiIgY3k9Ijg4IiByPSIyIiBmaWxsPSIjZmZmIi8+CiAgPGNpcmNsZSBjeD0iMTE4IiBjeT0iODgiIHI9IjIiIGZpbGw9IiNmZmYiLz4KICA8Y2lyY2xlIGN4PSI3MyIgY3k9IjEwNCIgcj0iNiIgZmlsbD0iI2ZmYjBiMCIgb3BhY2l0eT0iLjgiLz4KICA8Y2lyY2xlIGN4PSIxMjciIGN5PSIxMDQiIHI9IjYiIGZpbGw9IiNmZmIwYjAiIG9wYWNpdHk9Ii44Ii8+CiAgPHBhdGggZD0iTTg2IDEwOCBRMTAwIDEyMiAxMTQgMTA4IiBzdHJva2U9IiNhMzRkMmMiIHN0cm9rZS13aWR0aD0iNCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=" style="height:82px">`;
+  stage.appendChild(girls);
+  s.appendChild(stage);
+  root.appendChild(s);
+  speak(instr);
+  let done = false;
+  function win(text){
+    if(done) return; done = true;
+    sndWin();
+    stage.querySelector(".teddy-w").classList.add("happy");
+    speak("برافو يا مُنايا!");
+    const ov = el("div","win-overlay");
+    ov.innerHTML = `<div class="big">${text || "برافو يا مُنايا! 🎉"}</div><div class="st">💖</div>`;
+    const again = el("button","nextbtn","نلعب تاني 🔁");
+    again.onclick = ()=>{ sndTap(); render(SCREENS[stack[stack.length-1][0]] ? stack[stack.length-1][0] : "house"); stack.pop(); go(stack[stack.length-1] ? stack[stack.length-1][0] : "house", stack[stack.length-1] ? stack[stack.length-1][1] : undefined); };
+    const more = el("button","nextbtn","حاجة تانية في البيت 🏠");
+    more.style.background = "linear-gradient(180deg,#5db6ff,#2b7fe0)";
+    more.onclick = ()=>{ sndTap(); go("house"); };
+    ov.appendChild(again); ov.appendChild(more);
+    stage.appendChild(ov);
+  }
+  return { stage, msg, win, done:()=>done };
+}
+
+/* قائمة البيت */
+SCREENS.house = function(root){
+  const s = el("div","screen");
+  s.appendChild(topbar("بيت الباربي 🏠", ()=>go("play")));
+  const g = el("div","menu-grid");
+  g.appendChild(bigBtn("رتبي المطبخ","orange","🍽️",()=>go("tidy")));
+  g.appendChild(bigBtn("اغسلي المواعين","blue","🧽",()=>go("dishes")));
+  g.appendChild(bigBtn("اطبخي","red","🍲",()=>go("cook")));
+  g.appendChild(bigBtn("نضفي البيت","green","🧹",()=>go("clean")));
+  g.appendChild(bigBtn("ميك اب","purple","💄",()=>go("makeup")));
+  s.appendChild(g);
+  root.appendChild(s);
+};
+
+/* 1: رتبي المطبخ */
+SCREENS.tidy = function(root){
+  const g = houseScaffold(root, "رتبي المطبخ 🍽️", "دوسي على كل حاجة عشان ترجع مكانها على الرف!");
+  // الرف
+  const shelf = el("div","");
+  shelf.style.cssText = "position:absolute;top:8px;left:8px;right:8px;height:56px;border-bottom:6px solid #b5773a;display:flex;align-items:flex-end;justify-content:space-around;padding-bottom:2px";
+  g.stage.appendChild(shelf);
+  const items = ["🍳","🥄","☕","🧂","🍽️","🫗"];
+  let placed = 0;
+  items.forEach((it,i)=>{
+    const b = document.createElement("button");
+    b.className = "tapitem"; b.textContent = it; b.style.fontSize = "42px";
+    const [x,y] = randPos(g.stage, 0, 0, 90);
+    b.style.left = x+"px"; b.style.top = y+"px";
+    b.onclick = ()=>{
+      if(b.dataset.done) return;
+      b.dataset.done = 1; sndGood();
+      const slot = document.createElement("div"); slot.textContent = it; slot.style.fontSize = "34px";
+      shelf.appendChild(slot);
+      b.style.opacity = "0"; b.style.pointerEvents = "none";
+      placed++; g.msg.textContent = `رجعتي ${placed} من ${items.length} 🍽️`;
+      if(placed>=items.length) setTimeout(()=>g.win("المطبخ بقى نضيف! ✨"), 500);
+    };
+    g.stage.appendChild(b);
+  });
+};
+
+/* 2: اغسلي المواعين */
+SCREENS.dishes = function(root){
+  const g = houseScaffold(root, "اغسلي المواعين 🧽", "دوسي على الطبق الوسخ 3 مرات عشان ينضف!");
+  const plates = 4; let cleaned = 0;
+  for(let i=0;i<plates;i++){
+    const p = document.createElement("button");
+    p.className = "tapitem"; p.style.fontSize = "48px"; p.dataset.scrub = "0";
+    p.innerHTML = `🍽️`;
+    const smudge = el("div","");
+    smudge.style.cssText = "position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 40% 40%, rgba(121,85,40,.75), rgba(121,85,40,.4) 60%, transparent 75%);pointer-events:none";
+    p.appendChild(smudge);
+    const [x,y] = randPos(g.stage, 0, 0, 60);
+    p.style.left = x+"px"; p.style.top = y+"px";
+    p.onclick = ()=>{
+      if(p.dataset.clean) return;
+      let n = +p.dataset.scrub + 1; p.dataset.scrub = n;
+      sndTap();
+      smudge.style.opacity = String(1 - n/3);
+      const bub = el("div","","🫧");
+      bub.style.cssText = "position:absolute;top:-20px;right:-8px;font-size:22px;pointer-events:none";
+      p.appendChild(bub);
+      setTimeout(()=>bub.remove(), 600);
+      if(n>=3){
+        p.dataset.clean = 1; sndGood();
+        smudge.style.opacity = "0";
+        const sp = el("div","","✨");
+        sp.style.cssText = "position:absolute;top:-20px;left:-8px;font-size:24px;pointer-events:none";
+        p.appendChild(sp);
+        cleaned++; g.msg.textContent = `غسلتي ${cleaned} من ${plates} 🍽️`;
+        if(cleaned>=plates) setTimeout(()=>g.win("المواعين كلها نضيفة! ✨"), 500);
+      }
+    };
+    g.stage.appendChild(p);
+  }
+};
+
+/* 3: اطبخي */
+SCREENS.cook = function(root){
+  const g = houseScaffold(root, "اطبخي 🍲", "هنعمل شوربة! دوسي على المكون الصح بالترتيب");
+  const steps = [
+    ["🍅","حطي الطماطم"],["🧅","حطي البصل"],["🥕","حطي الجزر"],["🧂","حطي الملح"],["🥄","قلبي بالمعلقة"]
+  ];
+  let idx = 0;
+  const pot = el("div","","🥘");
+  pot.style.cssText = "position:absolute;bottom:110px;left:50%;transform:translateX(-50%);font-size:90px";
+  g.stage.appendChild(pot);
+  const row = el("div","row");
+  row.style.cssText = "position:absolute;top:14px;left:0;right:0;justify-content:center";
+  const ing = ["🍅","🧅","🥕","🧂","🥄","🍫","🧦"].sort(()=>Math.random()-.5);
+  ing.forEach(it=>{
+    const b = document.createElement("button");
+    b.className = "tapitem"; b.textContent = it;
+    b.style.cssText += ";position:static;background:#fff;border-radius:50%;width:58px;height:58px;font-size:30px;box-shadow:0 3px 0 rgba(0,0,0,.15);margin:2px";
+    b.onclick = ()=>{
+      if(g.done()) return;
+      if(it === steps[idx][0]){
+        sndGood();
+        const fly = el("div","", it);
+        fly.style.cssText = "position:absolute;top:60px;left:50%;font-size:34px;transition:all .5s;pointer-events:none";
+        g.stage.appendChild(fly);
+        requestAnimationFrame(()=>{ fly.style.top = "62%"; fly.style.opacity = "0"; });
+        setTimeout(()=>fly.remove(), 550);
+        b.style.opacity = ".3"; b.style.pointerEvents = "none";
+        idx++;
+        if(idx>=steps.length){
+          pot.textContent = "🍲";
+          g.msg.textContent = "الشوربة جاهزة! 🍲";
+          speak("الشوربة جاهزة!");
+          setTimeout(()=>g.win("الشوربة جاهزة! كلوا بالهنا 🍲"), 700);
+        } else {
+          g.msg.textContent = steps[idx][1];
+          speak(steps[idx][1]);
+        }
+      } else {
+        sndBad(); g.msg.textContent = "لأ دي مش دلوقتي! " + steps[idx][1];
+        speak("لأ، " + steps[idx][1]);
+      }
+    };
+    row.appendChild(b);
+  });
+  g.stage.appendChild(row);
+  g.msg.textContent = steps[0][1];
+};
+
+/* 4: نضفي البيت */
+SCREENS.clean = function(root){
+  const g = houseScaffold(root, "نضفي البيت 🧹", "دوسي على كل الزبالة عشان ترميها!");
+  const trash = ["🧦","🍌","🧃","📦","🍬","🧻"];
+  let gone = 0;
+  trash.forEach((it)=>{
+    const b = document.createElement("button");
+    b.className = "tapitem"; b.textContent = it; b.style.fontSize = "42px";
+    const [x,y] = randPos(g.stage, 0, 0, 60);
+    b.style.left = x+"px"; b.style.top = y+"px";
+    b.onclick = ()=>{
+      if(b.dataset.gone) return;
+      b.dataset.gone = 1; sndGood();
+      b.textContent = "💨";
+      setTimeout(()=>{ b.style.opacity = "0"; }, 350);
+      gone++; g.msg.textContent = `نضفتي ${gone} من ${trash.length} 🧹`;
+      if(gone>=trash.length) setTimeout(()=>g.win("البيت بقى نضيف أوي! ✨"), 600);
+    };
+    g.stage.appendChild(b);
+  });
+};
+
+/* 5: ميك اب */
+SCREENS.makeup = function(root){
+  const g = houseScaffold(root, "ميك اب 💄", "اختاري لون وبعدين دوسي على وش ماشا!");
+  // وش الدمية
+  const face = el("div","");
+  face.style.cssText = "position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:180px;height:210px";
+  face.innerHTML = `
+    <div style="position:absolute;inset:0;background:#ffd9b8;border-radius:50% 50% 46% 46%;border:4px solid #f0b98a"></div>
+    <div id="mk-hair" style="position:absolute;top:-14px;left:-8px;right:-8px;height:70px;background:#6b3a12;border-radius:50% 50% 0 0"></div>
+    <div id="mk-eye-l" style="position:absolute;top:76px;left:44px;width:16px;height:16px;background:#33221a;border-radius:50%"></div>
+    <div id="mk-eye-r" style="position:absolute;top:76px;right:44px;width:16px;height:16px;background:#33221a;border-radius:50%"></div>
+    <div id="mk-sh-l" style="position:absolute;top:66px;left:38px;width:28px;height:10px;border-radius:8px;background:transparent"></div>
+    <div id="mk-sh-r" style="position:absolute;top:66px;right:38px;width:28px;height:10px;border-radius:8px;background:transparent"></div>
+    <div id="mk-ch-l" style="position:absolute;top:104px;left:22px;width:26px;height:20px;border-radius:50%;background:transparent"></div>
+    <div id="mk-ch-r" style="position:absolute;top:104px;right:22px;width:26px;height:20px;border-radius:50%;background:transparent"></div>
+    <div id="mk-lips" style="position:absolute;bottom:36px;left:50%;transform:translateX(-50%);width:42px;height:18px;border-radius:0 0 40px 40px;background:#e8908f"></div>`;
+  g.stage.appendChild(face);
+  let color = "#e84040";
+  const parts = { lips:false, cheeks:false, eyes:false };
+  face.querySelector("#mk-lips").onclick = (e)=>{ e.stopPropagation(); face.querySelector("#mk-lips").style.background = color; parts.lips = true; sndGood(); checkDone(); };
+  face.querySelector("#mk-ch-l").onclick = face.querySelector("#mk-ch-r").onclick = (e)=>{ e.stopPropagation();
+    face.querySelector("#mk-ch-l").style.background = color+"88"; face.querySelector("#mk-ch-r").style.background = color+"88"; parts.cheeks = true; sndGood(); checkDone(); };
+  face.querySelector("#mk-sh-l").onclick = face.querySelector("#mk-sh-r").onclick = (e)=>{ e.stopPropagation();
+    face.querySelector("#mk-sh-l").style.background = color+"99"; face.querySelector("#mk-sh-r").style.background = color+"99"; parts.eyes = true; sndGood(); checkDone(); };
+  function checkDone(){
+    if(parts.lips && parts.cheeks && parts.eyes) setTimeout(()=>g.win("ماشا بقت جميلة أوي! 💄✨"), 500);
+    else g.msg.textContent = "حلو! كملي باقي الوش 💄";
+  }
+  const pal = el("div","palette");
+  pal.style.cssText = "position:absolute;bottom:8px;left:0;right:0;margin:0;z-index:3";
+  ["#e84040","#f0408e","#f5a300","#8a4de8","#5db6ff","#2eb244"].forEach(col=>{
+    const sw = el("button","swatch"); sw.style.background = col;
+    sw.onclick = ()=>{ color = col; pal.querySelectorAll(".swatch").forEach(x=>x.classList.remove("sel")); sw.classList.add("sel"); sndTap(); speak("اختاري مكان في الوش"); };
+    pal.appendChild(sw);
+  });
+  g.stage.appendChild(pal);
+};
+
+/* ---------- تشغيل ---------- */
+const hash = (location.hash||"").replace("#","");
+if(hash){
+  const parts = hash.split("/");
+  const r = parts[0];
+  const arg = parts[1]!==undefined ? (isNaN(+parts[1])?parts[1]:+parts[1]) : undefined;
+  stack.push(["home"]);
+  if(r==="mathq" && !mathState) mathState={op:"+",q:0,score:0,total:10};
+  if(SCREENS[r]){ stack.push([r,arg]); render(r,arg); } else home();
+} else {
+  home();
+}
+
+
+</script>
+</body>
+</html>
