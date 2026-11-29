@@ -188,10 +188,36 @@ canvas.draw {
 .odd-grid button { font-size:38px; background:rgba(255,255,255,.85); border:none; border-radius:12px; padding:4px 0; cursor:pointer; font-family:inherit; }
 .odd-grid button:active { transform: scale(.92); }
 
+/* تاب النطق */
+.phon-cmp { display:flex; gap:10px; justify-content:center; margin-top:6px; width:100%; max-width:420px; }
+.phon-card { flex:1; background:#fff; border-radius:18px; padding:8px; text-align:center; box-shadow:0 4px 0 rgba(0,0,0,.12); }
+.phon-card.good { border:3px solid #2eb244; }
+.phon-card.bad { border:3px solid #e84040; }
+.phon-card .cap { font-size:15px; font-weight:bold; color:#5a3d99; margin-bottom:2px; }
+.phon-card .air { fill:#7ec8ff; animation: airout 1.6s linear infinite; }
+.phon-card .a2 { animation-delay: .5s !important; } .phon-card .a3 { animation-delay: 1s !important; }
+@keyframes airout { 0% { transform: translate(0,0); opacity:1; } 100% { transform: translate(-46px,-6px); opacity:0; } }
+.phon-card .airn { fill:#ff9d9d; animation: airnose 1.6s linear infinite; }
+@keyframes airnose { 0% { transform: translate(0,0); opacity:1; } 100% { transform: translate(-18px,-40px); opacity:0; } }
+.phon-steps { display:flex; flex-direction:column; gap:8px; width:100%; max-width:420px; margin-top:10px; }
+.phon-step { background:#fff; border:none; border-radius:16px; padding:12px 16px; font-size:18px; font-weight:bold; color:#5a3d99; text-align:right; box-shadow:0 3px 0 rgba(0,0,0,.1); cursor:pointer; font-family:inherit; }
+.phon-step:active { transform: scale(.97); }
+
+/* الشطرنج */
+.chess-board { display:grid; grid-template-columns:repeat(8,1fr); width:96%; max-width:400px; margin:8px auto 0; border-radius:10px; overflow:hidden; box-shadow:0 4px 0 rgba(0,0,0,.2); direction:ltr; }
+.chess-sq { aspect-ratio:1; border:none; font-size:26px; cursor:pointer; font-family:inherit; padding:0; }
+.chess-sq.l { background:#f0d9b5; } .chess-sq.d { background:#b58863; }
+.chess-sq.piece { font-size:30px; text-shadow:0 0 3px #fff, 0 0 6px #fff; }
+.chess-sq.hint { background:#7ec8ff !important; }
+.chess-sq.found { background:#7ddb7d !important; }
+
 </style>
 </head>
 <body>
 <div id="app"></div>
+<script>
+const AUDIO_MAP = {"ألف": "ar_7299c27f25c7.mp3", "باء": "ar_1c1e43d61d9b.mp3", "تاء": "ar_e89244cd6326.mp3", "ثاء": "ar_49bd71c96403.mp3", "جيم": "ar_c38c46a59a35.mp3", "حاء": "ar_98b09ba93322.mp3", "خاء": "ar_51b0dd3abeb1.mp3", "دال": "ar_160ae026797e.mp3", "ذال": "ar_8f46e24ef011.mp3", "راء": "ar_4269697bb98f.mp3", "زاي": "ar_4480e81cdd13.mp3", "سين": "ar_36df6a758d49.mp3", "شين": "ar_8abc5a2e3ac3.mp3", "صاد": "ar_beb1f0d3ca2f.mp3", "ضاد": "ar_644356b6a742.mp3", "طاء": "ar_46c5140ef2da.mp3", "ظاء": "ar_d4127a019f7e.mp3", "عين": "ar_675b46a5bc80.mp3", "غين": "ar_ca76e9e564a5.mp3", "فاء": "ar_cc5f7ba380b0.mp3", "قاف": "ar_31d2954591d4.mp3", "كاف": "ar_f312fcc4c2a9.mp3", "لام": "ar_ada701484a94.mp3", "ميم": "ar_22f9e7f67a69.mp3", "نون": "ar_3b09344f4e3d.mp3", "هاء": "ar_73f92afa3697.mp3", "واو": "ar_15c265f30103.mp3", "ياء": "ar_d6271f5f0750.mp3", "أ": "ar_5326c0369eab.mp3", "أسد": "ar_aff2048a7ce0.mp3", "ب": "ar_8b5123a22cbc.mp3", "بطة": "ar_71e9f446b2c5.mp3", "ت": "ar_ee60710e113f.mp3", "تفاحة": "ar_fd690b206b7b.mp3", "ث": "ar_4fb6b52e4552.mp3", "ثعلب": "ar_3174cb4bcc30.mp3", "ج": "ar_e2f45e161591.mp3", "جمل": "ar_678574ea77d6.mp3", "ح": "ar_84be511ca748.mp3", "حصان": "ar_7365f7020439.mp3", "خ": "ar_3d20d6d44bb6.mp3", "خروف": "ar_4ca311eec62f.mp3", "د": "ar_5cff1093c42b.mp3", "دب": "ar_9ce5ff277c5e.mp3", "ذ": "ar_4606dd643b06.mp3", "ذرة": "ar_01f6e668fec1.mp3", "ر": "ar_7a59c9d30973.mp3", "وردة": "ar_67da8ffec224.mp3", "ز": "ar_d8c018d350b6.mp3", "زرافة": "ar_2c84fad55016.mp3", "س": "ar_499cc95fd8e4.mp3", "سمكة": "ar_2ac39bc19eb7.mp3", "ش": "ar_d42b280f42ef.mp3", "شمس": "ar_757be7aac514.mp3", "ص": "ar_928a192ed5f3.mp3", "صقر": "ar_cc1e7707aae9.mp3", "ض": "ar_e3303f1a82e8.mp3", "ضفدعة": "ar_2406525aedfc.mp3", "ط": "ar_67dd1cf4d898.mp3", "طيارة": "ar_2472b88ed513.mp3", "ظ": "ar_8ba3ac486a1d.mp3", "ظرف": "ar_85bdf3947166.mp3", "ع": "ar_80add0b9e028.mp3", "عصفور": "ar_fae3b134596e.mp3", "غ": "ar_0e636841e712.mp3", "غيمة": "ar_86970739f79f.mp3", "ف": "ar_5bb2f0c8c3db.mp3", "فيل": "ar_22caf60a69ac.mp3", "ق": "ar_c4076e05c966.mp3", "قمر": "ar_a6b3ca34ce46.mp3", "ك": "ar_66dcc319bde3.mp3", "كتاب": "ar_0d27d5eb3aa7.mp3", "ل": "ar_4b4f75b8a7bd.mp3", "ليمون": "ar_4dd419c84e61.mp3", "م": "ar_d8fe6f076d79.mp3", "موز": "ar_66dbc2e1c012.mp3", "ن": "ar_178a13dd6313.mp3", "نحلة": "ar_6042bec03a25.mp3", "هـ": "ar_41961e065ed2.mp3", "هلال": "ar_58f095144850.mp3", "و": "ar_304117b6c7c9.mp3", "وش": "ar_eee7a6192d5b.mp3", "ي": "ar_f9025892e5db.mp3", "يد": "ar_abf2fb682d51.mp3", "بابا": "ar_afa325dbf601.mp3", "ماما": "ar_07946462f6a5.mp3", "بيت": "ar_2619065a2ed3.mp3", "باب": "ar_3b25b51a9c10.mp3", "نور": "ar_3d5fe2d1f0f9.mp3", "قطة": "ar_c3c3a26e1f58.mp3", "كلب": "ar_ec0c56b3b9a2.mp3", "حوت": "ar_6c5afad3636a.mp3", "ورد": "ar_71a70f39e7f1.mp3", "تمر": "ar_3caf7a322d63.mp3", "A": "en_6dcd4ce23d88.mp3", "Apple": "en_476432a3e85a.mp3", "B": "en_ae4f281df5a5.mp3", "Ball": "en_3d373949a33f.mp3", "C": "en_32096c2e0eff.mp3", "Cat": "en_cebe54c7626c.mp3", "D": "en_50c9e8d5fc98.mp3", "Dog": "en_b866865be01a.mp3", "E": "en_e0184adedf91.mp3", "Elephant": "en_1c6f116ce35b.mp3", "F": "en_e69f20e9f683.mp3", "Fish": "en_3030e8ec7633.mp3", "G": "en_a36a6718f545.mp3", "Grapes": "en_0de47448267b.mp3", "H": "en_7cf184f4c67a.mp3", "House": "en_dc8745ba30be.mp3", "I": "en_ca73ab65568c.mp3", "Ice cream": "en_1242a215b0ed.mp3", "J": "en_58668e7669fd.mp3", "Juice": "en_8c943c28d645.mp3", "K": "en_a7ee38bb7be4.mp3", "Kite": "en_0a26857bc1d1.mp3", "L": "en_d160e0986aca.mp3", "Lion": "en_9f19d4dcd451.mp3", "M": "en_c63ae6dd4fc9.mp3", "Moon": "en_846b90266cab.mp3", "N": "en_b51a60734da6.mp3", "Nose": "en_eb9f9930aed6.mp3", "O": "en_08a914cde050.mp3", "Orange": "en_09fb6aaba794.mp3", "P": "en_511993d3c997.mp3", "Pizza": "en_01eb73e0be9e.mp3", "Q": "en_c3156e00d3c2.mp3", "Queen": "en_6911adcc6c62.mp3", "R": "en_06576556d1ad.mp3", "Rabbit": "en_29f716260a77.mp3", "S": "en_02aa629c8b16.mp3", "Sun": "en_48c98cab7866.mp3", "T": "en_c2c53d669482.mp3", "Tree": "en_99f5ff6378a0.mp3", "U": "en_b2c7c0caa10a.mp3", "Umbrella": "en_483fed9c10fc.mp3", "V": "en_c9ee5681d3c5.mp3", "Violin": "en_c64d3409dcdd.mp3", "W": "en_e2415cb7f63d.mp3", "Water": "en_de9b1be49dae.mp3", "X": "en_c032adc1ff62.mp3", "Xylophone": "en_88e3fac6bcb7.mp3", "Y": "en_23eb4d3f4155.mp3", "Yellow": "en_3526f607bcd4.mp3", "Z": "en_909f99a779ad.mp3", "Zebra": "en_b2d43dc84d9f.mp3", "صفر": "ar_8fe6e53eb018.mp3", "واحد": "ar_91bd5660dc72.mp3", "اتنين": "ar_a65de6a7aec2.mp3", "تلاتة": "ar_2d1560d33c93.mp3", "أربعة": "ar_a28f76c6d258.mp3", "خمسة": "ar_9e2e223b9d90.mp3", "ستة": "ar_8e900d23ccca.mp3", "سبعة": "ar_2aa605ccfe9c.mp3", "تمانية": "ar_122399368207.mp3", "تسعة": "ar_9ac1436afd2e.mp3", "عشرة": "ar_00aaa8ea554f.mp3", "حداشر": "ar_b97c5770da0c.mp3", "اتناشر": "ar_51f975bc4c4a.mp3", "تلاتاشر": "ar_5f4557adac0d.mp3", "أربعتاشر": "ar_d7632043d2cd.mp3", "خمستاشر": "ar_2213562cc1ac.mp3", "ستاشر": "ar_49e16f7fbb12.mp3", "سبعتاشر": "ar_085ea1ee21e1.mp3", "تمانتاشر": "ar_c616ac92e9f9.mp3", "تسعتاشر": "ar_99a17f9e5eb7.mp3", "عشرين": "ar_a1da8458347c.mp3", "واحد وعشرين": "ar_0b6e00895c19.mp3", "اتنين وعشرين": "ar_008e86bbb658.mp3", "تلاتة وعشرين": "ar_c10e77a9f9d0.mp3", "أربعة وعشرين": "ar_0196f37747a6.mp3", "خمسة وعشرين": "ar_b050a3e86f2b.mp3", "ستة وعشرين": "ar_4704da5ef90e.mp3", "سبعة وعشرين": "ar_1ce21a8f8278.mp3", "تمانية وعشرين": "ar_d1e63264f753.mp3", "تسعة وعشرين": "ar_26cf440bf981.mp3", "تلاتين": "ar_4f6194acf883.mp3", "واحد وتلاتين": "ar_71d427f2b5b8.mp3", "اتنين وتلاتين": "ar_cfd65bc40f81.mp3", "تلاتة وتلاتين": "ar_b0053f4d7006.mp3", "أربعة وتلاتين": "ar_541801087590.mp3", "خمسة وتلاتين": "ar_9e284c92f28b.mp3", "ستة وتلاتين": "ar_054d523f53b5.mp3", "سبعة وتلاتين": "ar_5735d83151cb.mp3", "تمانية وتلاتين": "ar_04b37606e1dd.mp3", "تسعة وتلاتين": "ar_8fe57a804215.mp3", "أربعين": "ar_2225c0127cc0.mp3", "واحد وأربعين": "ar_0a661a3675ba.mp3", "اتنين وأربعين": "ar_316574b3d89b.mp3", "تلاتة وأربعين": "ar_6679d5adc3a3.mp3", "أربعة وأربعين": "ar_54d7cc13620f.mp3", "خمسة وأربعين": "ar_9b3f654b8846.mp3", "ستة وأربعين": "ar_d5af538d589a.mp3", "سبعة وأربعين": "ar_ecd4367e6acd.mp3", "تمانية وأربعين": "ar_fdaa3f2ce0c8.mp3", "تسعة وأربعين": "ar_2cdfb39bf4db.mp3", "خمسين": "ar_0cea7e90a553.mp3", "واحد وخمسين": "ar_91180bae9047.mp3", "اتنين وخمسين": "ar_a428b74727b2.mp3", "تلاتة وخمسين": "ar_7f4198b3513a.mp3", "أربعة وخمسين": "ar_e672e35e6ab2.mp3", "خمسة وخمسين": "ar_941fd9d24c5d.mp3", "ستة وخمسين": "ar_77e399f8a928.mp3", "سبعة وخمسين": "ar_d8a34e31d4a1.mp3", "تمانية وخمسين": "ar_6dabdf884a6e.mp3", "تسعة وخمسين": "ar_955dde91939f.mp3", "ستين": "ar_0215dc1ed969.mp3", "واحد وستين": "ar_7a8ddc99cba2.mp3", "اتنين وستين": "ar_c3ff07cb0ece.mp3", "تلاتة وستين": "ar_41a19866e43b.mp3", "أربعة وستين": "ar_2b8653f94d2f.mp3", "خمسة وستين": "ar_9d5e74bb4491.mp3", "ستة وستين": "ar_8b2f45453102.mp3", "سبعة وستين": "ar_0ceeb649842d.mp3", "تمانية وستين": "ar_b1395506eadf.mp3", "تسعة وستين": "ar_c0e554f59d36.mp3", "سبعين": "ar_436f5891a663.mp3", "واحد وسبعين": "ar_ac185dc36b9d.mp3", "اتنين وسبعين": "ar_4e2e935abbc8.mp3", "تلاتة وسبعين": "ar_fcd806da011a.mp3", "أربعة وسبعين": "ar_388d0e45755d.mp3", "خمسة وسبعين": "ar_3b8276947324.mp3", "ستة وسبعين": "ar_08b8cf77a361.mp3", "سبعة وسبعين": "ar_425a30a0140f.mp3", "تمانية وسبعين": "ar_4e63828386d3.mp3", "تسعة وسبعين": "ar_5aa5f0186401.mp3", "تمانين": "ar_026629b5f07e.mp3", "واحد وتمانين": "ar_cc00e2195a92.mp3", "اتنين وتمانين": "ar_191e8b28814e.mp3", "تلاتة وتمانين": "ar_1b03a5157c08.mp3", "أربعة وتمانين": "ar_dd5221416c07.mp3", "خمسة وتمانين": "ar_fa5cd8586aa2.mp3", "ستة وتمانين": "ar_0913323968dd.mp3", "سبعة وتمانين": "ar_cf7934152e1c.mp3", "تمانية وتمانين": "ar_fd9b52707308.mp3", "تسعة وتمانين": "ar_ad29270c7004.mp3", "تسعين": "ar_79fd9299a78b.mp3", "واحد وتسعين": "ar_fbe48504c471.mp3", "اتنين وتسعين": "ar_74554fec7e1b.mp3", "تلاتة وتسعين": "ar_13b3f1321c2b.mp3", "أربعة وتسعين": "ar_6634d349a883.mp3", "خمسة وتسعين": "ar_ee337460aa2b.mp3", "ستة وتسعين": "ar_dd8b42fbf85b.mp3", "سبعة وتسعين": "ar_8216354141bb.mp3", "تمانية وتسعين": "ar_18b9f0e53993.mp3", "تسعة وتسعين": "ar_4f47fc03045b.mp3", "مية": "ar_5d76f6510a7c.mp3", "دوسي على كل الورد!": "ar_71fb021415f9.mp3", "قطفي الورد": "ar_81c6364acf4f.mp3", "عدي التفاح واختاري الرقم الصح": "ar_3a4bf316267d.mp3", "عدي التفاح": "ar_13ee5a0bf8f5.mp3", "دوسي على الشجيرات ولاقي الفراشات المختبية": "ar_4c27d19da7d7.mp3", "فين الفراشات؟": "ar_e7c2f255112d.mp3", "فرقعي البالونات الحمرا بس!": "ar_70742cf591bc.mp3", "البالونات الحمرا": "ar_38a740c7381d.mp3", "دوسي على الحروف بالترتيب: ب، ا، ب، ا": "ar_97f5a0ab5273.mp3", "هجي «بابا»": "ar_8ef29ed479bc.mp3", "عدي النجوم اللي في السما": "ar_e1f519ace7da.mp3", "عدي النجوم": "ar_69db7067d5f5.mp3", "بوبو اتخبى! فين هو؟": "ar_a59549d820be.mp3", "فين بوبو؟": "ar_601f15274063.mp3", "دوسي على الورد الذابل عشان يتسقى ويتفتح": "ar_287df3cc424b.mp3", "اسقي الورد": "ar_cb330d4e7aeb.mp3", "دوسي على كل الفراشات!": "ar_a3929339f222.mp3", "لمّي الفراشات": "ar_8d1aff9a956b.mp3", "عدي الكتاكيت واختاري الرقم الصح": "ar_69bd0cafa4ea.mp3", "عدي الكتاكيت": "ar_d551642c35f5.mp3", "فرقعي البالونات الزرقا بس!": "ar_24d690a4967e.mp3", "البالونات الزرقا": "ar_8653f1035fe0.mp3", "دوسي على الحروف بالترتيب: م، ا، م، ا": "ar_89feddc8e4b5.mp3", "هجي «ماما»": "ar_b9eca4687b31.mp3", "دوسي على الشجيرات ولاقي النحل المختبي": "ar_dce9b42deece.mp3", "فين النحل؟": "ar_bebde1476771.mp3", "دوسي على كل النجوم!": "ar_70de82bb37f9.mp3", "لمّي النجوم": "ar_7eb7b441cf8f.mp3", "عدي العناقيد واختاري الرقم الصح": "ar_f21f919e2966.mp3", "عدي العنب": "ar_e56eae550df4.mp3", "فرقعي البالونات الصفرا بس!": "ar_9b3c34504893.mp3", "البالونات الصفرا": "ar_75fb1a870c3b.mp3", "دوسي على الحروف بالترتيب: ب، و، ب، و": "ar_0cf826837160.mp3", "هجي «بوبو»": "ar_8356e20b8c58.mp3", "دوسي على الورد ولاقي الدعاسيع المختبية": "ar_a48830bba6b2.mp3", "فين الدعاسيع؟": "ar_e1c182c54448.mp3", "دوسي على كل الفراولة!": "ar_3efc69674c1b.mp3", "قطفي الفراولة": "ar_01f678b7410f.mp3", "عدي السمك واختاري الرقم الصح": "ar_83455a0769f0.mp3", "عدي السمك": "ar_ace6b5e75e67.mp3", "فرقعي البالونات البنفسجي بس!": "ar_3227d6cdaa07.mp3", "البالونات البنفسجي": "ar_496461998ebf.mp3", "دوسي على حروف اسمك بالترتيب: م، ن، ا، ي، ا": "ar_006cae8c5873.mp3", "هجي «مُنايا»": "ar_576e475ed27c.mp3", "دوسي على الشجيرات ولاقي الأرانب المختبية": "ar_ea1988c3c3fc.mp3", "فين الأرانب؟": "ar_7a021e8dd4b2.mp3", "عدي القلوب واختاري الرقم الصح": "ar_91eabead7bff.mp3", "عدي القلوب": "ar_5a11a1ddb941.mp3", "سين. سـ سـ سـ. سمكة.": "ar_8353f6052bb8.mp3", "قفلي سنانك على بعض، وخلي لسانك وراهم": "ar_bef1dcb4f4bb.mp3", "طلّعي الهوا من بقك بالراحة: سـ سـ سـ": "ar_5472c66460d5.mp3", "حطي إيدك قدام بقك وإحسّي بالهوا طالع": "ar_886ccb151606.mp3", "حطي إيدك قدام مناخيرك: مينفعش تحسّي بأي هوا!": "ar_904f71329848.mp3", "حرف السين": "ar_f329b6f9cc01.mp3", "شين. شـ شـ شـ. شمس.": "ar_710f50d51999.mp3", "برّزي شفايفك لقدام زي البوسة": "ar_2457c6f87bd4.mp3", "طلّعي الهوا من بقك: شـ شـ شـ": "ar_b1a7be821784.mp3", "زي ما بنقول لحد يبطّل دوشة: شـ شـ شـ": "ar_119386dd78aa.mp3", "افتكري: كل الهوا من بقك، مش من مناخيرك": "ar_2884a977592d.mp3", "حرف الشين": "ar_81f6460e34e6.mp3", "صاد. صـ صـ صـ. صقر.": "ar_46c06e2c5c5e.mp3", "افتحي بقك شوية، وخلي لسانك نازل تحت": "ar_020b8d34329e.mp3", "طلّعي الهوا تقيل من بقك: صـ صـ صـ": "ar_b42955d9e77c.mp3", "الصاد أخت السين التقيلة، صوتها أعلى وأقوى": "ar_a5da1e4a8025.mp3", "وبرضو: الهوا كله من بقك، مش من مناخيرك": "ar_ad1ca7ed05e2.mp3", "حرف الصاد": "ar_d328388ffb09.mp3", "البيدق (العسكري)": "ar_ee0f15189dd6.mp3", "البيدق زي العسكري الصغير: بيمشي لقدام خطوة واحدة. وأول مرة في حياته يقدر يمشي خطوتين! بس بياكل بالجنب، مش قدام.": "ar_1573d4f7724a.mp3", "دوسي على كل الخانات اللي البيدق يقدر يروحها": "ar_4165e78d2c62.mp3", "برافو يا مُنايا! عرفتي كل حركات البيدق (العسكري)": "ar_dfef1b07fd7b.mp3", "الحصان": "ar_8f862bdbeaa1.mp3", "الحصان بيمشي حرف إل: اتنين قدام وواحدة جنب. وأجمل حاجة فيه إنه بينط فوق أي قطعة!": "ar_0f34ebf8ecfa.mp3", "دوسي على كل الخانات اللي الحصان يقدر يروحها": "ar_0b3435131359.mp3", "برافو يا مُنايا! عرفتي كل حركات الحصان": "ar_4456f9a67ae5.mp3", "القلعة": "ar_7066eb162257.mp3", "القلعة بتمشي على طول: قدام وورا ويمين وشمال، زي ما هي عايزة، بس في خط مستقيم.": "ar_233ad7376780.mp3", "دوسي على كل الخانات اللي القلعة تقدر تروحها": "ar_366762a8b944.mp3", "برافو يا مُنايا! عرفتي كل حركات القلعة": "ar_124e733b0bc7.mp3", "الفيل": "ar_665e100b0bf6.mp3", "الفيل بيمشي بالجنب بس! قطري زي السلم المايل، ويفضل على لونه طول اللعبة.": "ar_d640f7995b1a.mp3", "دوسي على كل الخانات اللي الفيل يقدر يروحها": "ar_e1479490ce43.mp3", "برافو يا مُنايا! عرفتي كل حركات الفيل": "ar_f97d31acc870.mp3", "الوزيرة": "ar_6c61e2670940.mp3", "الوزيرة أقوى قطعة: بتمشي زي القلعة وزي الفيل مع بعض. مستقيم وقطري، أي عدد خانات!": "ar_fa0805bcad3e.mp3", "دوسي على كل الخانات اللي الوزيرة تقدر تروحها": "ar_d62a75b953b8.mp3", "برافو يا مُنايا! عرفتي كل حركات الوزيرة": "ar_e3e7e8ad6faf.mp3", "الملك": "ar_d50e19b1e9d0.mp3", "الملك أهم قطعة: بيمشي خطوة واحدة بس في أي تجاه. لو الملك اتكش لازم يتحمي، ولو مفيش حماية يبقى كش مات واللعبة خلصت!": "ar_1db148734bad.mp3", "دوسي على كل الخانات اللي الملك يقدر يروحها": "ar_de43c486de85.mp3", "برافو يا مُنايا! عرفتي كل حركات الملك": "ar_59d93c7d4822.mp3", "حديقة مُنايا": "ar_f10c23c5fae6.mp3", "بيت الباربي": "ar_d88dcafddda6.mp3", "لعبة الذاكرة": "ar_d2a82afb618d.mp3", "أكملي النمط": "ar_cd8dae699c5b.mp3", "مين المختلف؟": "ar_7d14df34b86c.mp3", "يلا نتعلم الشطرنج": "ar_495425500b8b.mp3", "يلا نذاكر": "ar_1065e87bc460.mp3", "يلا نلعب": "ar_3e861ffc5e55.mp3", "أهلا يا مُنايا!": "ar_c439575e1d7e.mp3", "برافو!": "ar_cfae3d13d132.mp3", "حاولي تاني": "ar_8e9fafae3603.mp3", "برافو! رسمتي ": "ar_bf00b8efd32e.mp3", "برافو يا مُنايا!": "ar_8ed3bdb6c675.mp3", "لازم تخلصي المستوى اللي قبله الأول": "ar_57d816771987.mp3", "عدي تاني": "ar_2437208e3701.mp3", "الحمرا بس": "ar_751deb3038de.mp3", "بابا! برافو!": "ar_8ab6871beecc.mp3", "لأ، دوسي على ": "ar_8f908ccb4675.mp3", "بوبو بيتخبى، بصي كويس": "ar_285f42b4808b.mp3", "لقيتي بوبو!": "ar_73ffb86e5fa1.mp3", "الشوربة جاهزة!": "ar_f1ec2d05a6ff.mp3", "لأ، ": "ar_214d5919d6b0.mp3", "اختاري مكان في الوش": "ar_affe09814591.mp3", "اتنشرت!": "ar_e016c8d80d1e.mp3", "برافو! المرحلة اللي بعدها أصعب شوية": "ar_0c42b22b2c46.mp3", "لقيتيها!": "ar_8434b0384b69.mp3", "يلا نتعلم نطق الحروف الصح": "ar_f9304b434437.mp3", "يلا يا بطلة! قولي ": "ar_8f9d0167ef3b.mp3", "يلا نتعلم الشطرنج!": "ar_ecb73ecf465d.mp3", "برافو يا مُنايا! عرفتي كل حركات ": "ar_69d133409603.mp3", "دوسي على كل حاجة عشان ترجع مكانها على الرف!": "ar_8c8cb2e5cca7.mp3", "دوسي على الطبق الوسخ 3 مرات عشان ينضف!": "ar_a1585f76bfa4.mp3", "هنعمل شوربة! دوسي على المكون الصح بالترتيب": "ar_cdc9ab430e19.mp3", "دوسي على كل الزبالة عشان ترميها!": "ar_47c85872ab0e.mp3", "اختاري لون وبعدين دوسي على وش ماشا!": "ar_46931ebd08f4.mp3", "دوسي على كل حاجة عشان ترجع مكانها على السرير!": "ar_9b9f6077b9c6.mp3", "دوسي على كل هدوم مبلولة عشان تتنشر على الحبل!": "ar_838aa9f86804.mp3"};
+</script>
 <script>
 // مُنايا وورلد — بيانات الدروس (v1.1: باللهجة المصرية)
 "use strict";
@@ -282,6 +308,35 @@ const DRAW_LESSONS = [
     {t:"ارسمي عينين ومناخير صغيرة", d:(c)=>{circle(c,180,145,7);circle(c,220,145,7);tri(c,193,165,207,165,200,174);}},
     {t:"ارسمي الشوارب والبسمة", d:(c)=>{line(c,150,170,175,175);line(c,150,182,175,180);line(c,250,170,225,175);line(c,250,182,225,180);c.beginPath();c.arc(192,180,10,0,Math.PI);c.stroke();c.beginPath();c.arc(208,180,10,0,Math.PI);c.stroke();}}
   ]}
+  ,{ name:"شجرة", icon:"🌳", steps:[
+    {t:"ارسمي جذع الشجرة: مستطيل تحت", d:(c)=>{rect(c,185,220,30,70);}},
+    {t:"ارسمي دايرة خضرا كبيرة فوق الجذع", d:(c)=>{circle(c,200,180,55);}},
+    {t:"وارسمي دايرتين صغيرين جنبها", d:(c)=>{circle(c,155,200,32);circle(c,245,200,32);}},
+    {t:"وارسمي تلات تفاحات على الشجرة", d:(c)=>{circle(c,180,170,8);circle(c,215,155,8);circle(c,200,200,8);}}
+  ]},
+  { name:"فراشة", icon:"🦋", steps:[
+    {t:"ارسمي جسم الفراشة: خط طويل في النص", d:(c)=>{line(c,200,120,200,230);}},
+    {t:"ارسمي جناح كبير على اليمين", d:(c)=>{circle(c,155,160,40);}},
+    {t:"وارسمي جناح كبير على الشمال", d:(c)=>{circle(c,245,160,40);}},
+    {t:"وارسمي قرون الفراشة: خطين فوق", d:(c)=>{line(c,200,120,180,95);line(c,200,120,220,95);}}
+  ]},
+  { name:"سمكة", icon:"🐟", steps:[
+    {t:"ارسمي جسم السمكة: دايرة كبيرة", d:(c)=>{circle(c,190,180,55);}},
+    {t:"ارسمي الديل: مثلث ورا", d:(c)=>{tri(c,245,180,290,150,290,210);}},
+    {t:"ارسمي عين السمكة", d:(c)=>{circle(c,168,168,8);}},
+    {t:"وارسمي فقاعات فوق السمكة", d:(c)=>{circle(c,150,120,7);circle(c,165,95,5);circle(c,180,75,4);}}
+  ]},
+  { name:"قطة", icon:"🐱", steps:[
+    {t:"ارسمي وش القطة: دايرة كبيرة", d:(c)=>{circle(c,200,180,60);}},
+    {t:"ارسمي ودنين مثلثة فوق", d:(c)=>{tri(c,155,140,175,95,195,135);tri(c,205,135,225,95,245,140);}},
+    {t:"ارسمي عينين ومناخير صغيرة", d:(c)=>{circle(c,180,170,7);circle(c,220,170,7);circle(c,200,195,5);}},
+    {t:"وارسمي الشوارب: تلات خطوط كل جنب", d:(c)=>{line(c,140,185,110,180);line(c,140,195,110,198);line(c,140,205,112,214);line(c,260,185,290,180);line(c,260,195,290,198);line(c,260,205,288,214);}}
+  ]},
+  { name:"نجمة", icon:"⭐", steps:[
+    {t:"ارسمي مثلث واقف", d:(c)=>{tri(c,200,95,150,215,250,215);}},
+    {t:"وارسمي مثلث مقلوب فوقه", d:(c)=>{tri(c,200,240,150,125,250,125);}},
+    {t:"شوفتي؟ بقت نجمة! ارسمي شرخين نور حوالينها", d:(c)=>{line(c,120,100,140,120);line(c,280,100,260,120);line(c,200,60,200,80);}}
+  ]}
 ];
 function circle(c,x,y,r){c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.stroke();}
 function rect(c,x,y,w,h){c.strokeRect(x,y,w,h);}
@@ -297,8 +352,20 @@ function leaf(c,x,y,dir){c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+40*dir
 const app = document.getElementById("app");
 
 /* ---------- نطق ---------- */
+let audioEl = null;
+function playAudioFile(f){
+  try{
+    if(!audioEl) audioEl = new Audio();
+    audioEl.src = "audio/" + f;
+    audioEl.play().catch(()=>{});
+    return true;
+  }catch(e){ return false; }
+}
 function speak(text, lang){
   lang = lang || "ar";
+  try{
+    if(typeof AUDIO_MAP !== "undefined" && AUDIO_MAP[text]){ playAudioFile(AUDIO_MAP[text]); return; }
+  }catch(e){}
   try{
     if(window.Manaya && Manaya.speak){ Manaya.speak(text, lang); return; }
   }catch(e){}
@@ -404,6 +471,7 @@ SCREENS.play = function(root){
   s.appendChild(bigBtn("لعبة الذاكرة","purple","🧠",()=>{ speak("لعبة الذاكرة"); go("memory"); }));
   s.appendChild(bigBtn("أكملي النمط","orange","🧩",()=>{ speak("أكملي النمط"); go("pattern"); }));
   s.appendChild(bigBtn("مين المختلف؟","teal","🤔",()=>{ speak("مين المختلف؟"); go("odd"); }));
+  s.appendChild(bigBtn("أساسيات الشطرنج","blue","♟️",()=>{ speak("يلا نتعلم الشطرنج"); go("chess"); }));
   root.appendChild(s);
 };
 
@@ -432,6 +500,7 @@ SCREENS.study = function(root){
   g.appendChild(bigBtn("English Letters","purple","A",()=>go("en")));
   g.appendChild(bigBtn("حساب: جمع وطرح","red","➕",()=>go("math")));
   g.appendChild(bigBtn("حصة رسم","pink","🎨",()=>go("draw")));
+  g.appendChild(bigBtn("اتعلمي النطق","teal","🗣️",()=>go("phon")));
   s.appendChild(g);
   root.appendChild(s);
 };
@@ -620,13 +689,13 @@ SCREENS.math = function(root){
 };
 
 function startMath(op){
-  mathState = { op, q:0, score:0, total:10 };
+  mathState = { op, q:0, score:0, total:12 };
   go("mathq");
 }
 
 function makeQuestion(op, level){
   // مستوى يزيد تدريجيًا
-  const max = level < 4 ? 5 : (level < 7 ? 10 : 20);
+  const max = level < 4 ? 5 : (level < 7 ? 10 : (level < 10 ? 20 : 50));
   const form = Math.floor(Math.random()*3); // 0: a+b=?  1: a+?=c  2: ?+b=c
   let a,b,c;
   if(op==="+"){
@@ -1188,6 +1257,8 @@ SCREENS.house = function(root){
   g.appendChild(bigBtn("اطبخي","red","🍲",()=>go("cook")));
   g.appendChild(bigBtn("نضفي البيت","green","🧹",()=>go("clean")));
   g.appendChild(bigBtn("ميك اب","purple","💄",()=>go("makeup")));
+  g.appendChild(bigBtn("رتبي السرير","teal","🛏️",()=>go("bed")));
+  g.appendChild(bigBtn("انشري الغسيل","blue","👕",()=>go("laundry")));
   s.appendChild(g);
   root.appendChild(s);
 };
@@ -1363,6 +1434,59 @@ SCREENS.makeup = function(root){
   g.stage.appendChild(pal);
 };
 
+/* رتبي السرير */
+SCREENS.bed = function(root){
+  const g = houseScaffold(root, "رتبي السرير 🛏️", "دوسي على كل حاجة عشان ترجع مكانها على السرير!");
+  const bed = el("div","");
+  bed.style.cssText = "position:absolute;top:8px;left:14px;right:14px;height:64px;background:#ffd6ec;border:4px solid #e88ab8;border-radius:16px;display:flex;align-items:center;justify-content:space-around";
+  g.stage.appendChild(bed);
+  const items = ["🛏️","🧸","🛌","💤","⭐","🌙"];
+  const labels = ["البطانية","بوبو","المخدة","اللحاف","لعبة النجمة","لعبة القمر"];
+  let placed = 0;
+  items.forEach((it)=>{
+    const b = document.createElement("button");
+    b.className = "tapitem"; b.textContent = it; b.style.fontSize = "42px";
+    const [x,y] = randPos(g.stage, 0, 0, 100);
+    b.style.left = x+"px"; b.style.top = y+"px";
+    b.onclick = ()=>{
+      if(b.dataset.done) return;
+      b.dataset.done = 1; sndGood();
+      const slot = document.createElement("div"); slot.textContent = it; slot.style.fontSize = "30px";
+      bed.appendChild(slot);
+      b.style.opacity = "0"; b.style.pointerEvents = "none";
+      placed++; g.msg.textContent = `رجعتي ${placed} من ${items.length} 🛏️`;
+      if(placed>=items.length) setTimeout(()=>g.win("السرير بقى مرتب! ✨"), 500);
+    };
+    g.stage.appendChild(b);
+  });
+};
+
+/* انشري الغسيل */
+SCREENS.laundry = function(root){
+  const g = houseScaffold(root, "انشري الغسيل 👕", "دوسي على كل هدوم مبلولة عشان تتنشر على الحبل!");
+  const line = el("div","");
+  line.style.cssText = "position:absolute;top:10px;left:6px;right:6px;height:70px;border-top:4px solid #8a5a2b;display:flex;align-items:flex-start;justify-content:space-around;padding-top:2px";
+  g.stage.appendChild(line);
+  const items = ["👕","👗","🧦","🩳","👚","🧣"];
+  let hung = 0;
+  items.forEach((it)=>{
+    const b = document.createElement("button");
+    b.className = "tapitem"; b.textContent = it; b.style.fontSize = "42px";
+    const [x,y] = randPos(g.stage, 0, 0, 110);
+    b.style.left = x+"px"; b.style.top = y+"px";
+    b.onclick = ()=>{
+      if(b.dataset.done) return;
+      b.dataset.done = 1; sndGood(); speak("اتنشرت!");
+      const slot = document.createElement("div"); slot.textContent = it; slot.style.fontSize = "32px";
+      line.appendChild(slot);
+      b.style.opacity = "0"; b.style.pointerEvents = "none";
+      hung++; g.msg.textContent = `نشريتي ${hung} من ${items.length} 👕`;
+      if(hung>=items.length) setTimeout(()=>g.win("كل الغسيل اتنشر! ☀️"), 500);
+    };
+    g.stage.appendChild(b);
+  });
+};
+
 </script>
 <script>
 // Monaya World — ألعاب تنمية المهارات والذكاء (سن 7)
@@ -1399,34 +1523,46 @@ function skillScaffold(root, title, instr){
   return { stage, msg, win, bump:()=>{ mistakes++; sndBad(); }, done:()=>done };
 }
 
-/* 1) لعبة الذاكرة: 6 أزواج كروت */
+/* 1) لعبة الذاكرة: 3 مراحل (4، 6، 8 أزواج) */
 SCREENS.memory = function(root){
+  const ROUNDS = [4, 6, 8];
+  let round = 0;
   const g = skillScaffold(root, "لعبة الذاكرة 🧠", "اقلبي كرتين ولاقي الشكل اللي زي بعضه!");
-  const POOL = ["🐱","🐶","🐰","🦊","🐸","🐵","🍓","🌸","⚽","🎀","🦁","🦄"];
-  const picks = POOL.sort(()=>Math.random()-.5).slice(0,6);
-  const cards = picks.concat(picks).sort(()=>Math.random()-.5);
-  const grid = el("div","mem-grid");
-  let open = [], lock = false, matched = 0;
-  cards.forEach(em=>{
-    const c = el("button","mem-card","🎀");
-    c.onclick = ()=>{
-      if(lock || c.classList.contains("open") || g.done()) return;
-      sndTap(); c.textContent = em; c.classList.add("open");
-      open.push({c, em});
-      if(open.length === 2){
-        lock = true;
-        if(open[0].em === open[1].em){
-          sndGood(); matched++; open = []; lock = false;
-          if(matched === 6) setTimeout(()=>g.win("memory"), 500);
-        } else {
-          const o = open; open = [];
-          setTimeout(()=>{ g.bump(); o.forEach(x=>{ x.c.textContent = "🎀"; x.c.classList.remove("open"); }); lock = false; }, 750);
+  const POOL = ["🐱","🐶","🐰","🦊","🐸","🐵","🍓","🌸","⚽","🎀","🦁","🦄","🐝","🍉","🚗","🎈"];
+  function renderRound(){
+    g.stage.querySelectorAll(".mem-grid").forEach(n=>n.remove());
+    const pairs = ROUNDS[round];
+    g.msg.textContent = `مرحلة ${round+1} من ${ROUNDS.length}: لاقي ${pairs} أزواج!`;
+    const picks = POOL.slice().sort(()=>Math.random()-.5).slice(0,pairs);
+    const cards = picks.concat(picks).sort(()=>Math.random()-.5);
+    const grid = el("div","mem-grid");
+    let open = [], lock = false, matched = 0;
+    cards.forEach(em=>{
+      const c = el("button","mem-card","🎀");
+      c.onclick = ()=>{
+        if(lock || c.classList.contains("open") || g.done()) return;
+        sndTap(); c.textContent = em; c.classList.add("open");
+        open.push({c, em});
+        if(open.length === 2){
+          lock = true;
+          if(open[0].em === open[1].em){
+            sndGood(); matched++; open = []; lock = false;
+            if(matched === pairs){
+              round++;
+              if(round >= ROUNDS.length){ setTimeout(()=>g.win("memory"), 500); }
+              else { speak("برافو! المرحلة اللي بعدها أصعب شوية"); setTimeout(renderRound, 900); }
+            }
+          } else {
+            const o = open; open = [];
+            setTimeout(()=>{ g.bump(); o.forEach(x=>{ x.c.textContent = "🎀"; x.c.classList.remove("open"); }); lock = false; }, 750);
+          }
         }
-      }
-    };
-    grid.appendChild(c);
-  });
-  g.stage.appendChild(grid);
+      };
+      grid.appendChild(c);
+    });
+    g.stage.appendChild(grid);
+  }
+  renderRound();
 };
 
 /* 2) أكملي النمط */
@@ -1437,7 +1573,12 @@ SCREENS.pattern = function(root){
     { seq:["🌞","🌙"], show:5 },
     { seq:["🍎","🍎","🍌"], show:6 },
     { seq:["⭐","🌸","🌸"], show:6 },
-    { seq:["🐶","🐱","🐭"], show:6 }
+    { seq:["🐶","🐱","🐭"], show:6 },
+    { seq:["🟢","🟢","🔴","🔴"], show:8 },
+    { seq:["🍓","🍇","🍉"], show:6 },
+    { seq:["🐥","🐥","🐣"], show:6 },
+    { seq:["🔺","🔻","🔺","🔻"], show:7 },
+    { seq:["⚽","🏀","🏀"], show:6 }
   ];
   let round = 0;
   function renderRound(){
@@ -1483,7 +1624,10 @@ SCREENS.odd = function(root){
     { same:"🌸", diff:"🌺", n:3 },
     { same:"⭐", diff:"🌟", n:4 },
     { same:"😀", diff:"😃", n:4 },
-    { same:"🔵", diff:"🟣", n:4 }
+    { same:"🔵", diff:"🟣", n:4 },
+    { same:"🐱", diff:"🐭", n:4 },
+    { same:"🌻", diff:"🌼", n:5 },
+    { same:"🟢", diff:"🟩", n:5 }
   ];
   let round = 0;
   function renderRound(){
@@ -1516,8 +1660,420 @@ SCREENS.odd = function(root){
 
 </script>
 <script>
+// Monaya World — مستويات الحديقة الإضافية (9-24) بمحركات عامة
+"use strict";
+
+LEVELS.push(
+  { name:"لمّي الفراشات", icon:"🦋", instr:"دوسي على كل الفراشات!" },
+  { name:"عدي الكتاكيت", icon:"🐥", instr:"عدي الكتاكيت واختاري الرقم الصح" },
+  { name:"البالونات الزرقا", icon:"🎈", instr:"فرقعي البالونات الزرقا بس!" },
+  { name:"هجي «ماما»", icon:"🔤", instr:"دوسي على الحروف بالترتيب: م، ا، م، ا" },
+  { name:"فين النحل؟", icon:"🐝", instr:"دوسي على الشجيرات ولاقي النحل المختبي" },
+  { name:"لمّي النجوم", icon:"⭐", instr:"دوسي على كل النجوم!" },
+  { name:"عدي العنب", icon:"🍇", instr:"عدي العناقيد واختاري الرقم الصح" },
+  { name:"البالونات الصفرا", icon:"🟡", instr:"فرقعي البالونات الصفرا بس!" },
+  { name:"هجي «بوبو»", icon:"🔤", instr:"دوسي على الحروف بالترتيب: ب، و، ب، و" },
+  { name:"فين الدعاسيع؟", icon:"🐞", instr:"دوسي على الورد ولاقي الدعاسيع المختبية" },
+  { name:"قطفي الفراولة", icon:"🍓", instr:"دوسي على كل الفراولة!" },
+  { name:"عدي السمك", icon:"🐠", instr:"عدي السمك واختاري الرقم الصح" },
+  { name:"البالونات البنفسجي", icon:"🟣", instr:"فرقعي البالونات البنفسجي بس!" },
+  { name:"هجي «مُنايا»", icon:"🔤", instr:"دوسي على حروف اسمك بالترتيب: م، ن، ا، ي، ا" },
+  { name:"فين الأرانب؟", icon:"🐰", instr:"دوسي على الشجيرات ولاقي الأرانب المختبية" },
+  { name:"عدي القلوب", icon:"❤️", instr:"عدي القلوب واختاري الرقم الصح" }
+);
+
+/* دوسي على كل العناصر */
+function engTapAll(root, li, item, n, verb){
+  const g = gameScaffold(root, li);
+  let got = 0;
+  for(let i=0;i<n;i++){
+    const f = document.createElement("button");
+    f.className = "tapitem"; f.textContent = item;
+    const [x,y] = randPos(g.stage);
+    f.style.left = x+"px"; f.style.top = y+"px";
+    f.onclick = ()=>{
+      if(f.dataset.got || g.done()) return;
+      f.dataset.got = 1; sndGood();
+      f.style.transform = "scale(1.4)"; f.style.opacity = ".35";
+      got++; g.msg.textContent = `${verb} ${got} من ${n} ${item}`;
+      if(got>=n) setTimeout(g.win, 500);
+    };
+    g.stage.appendChild(f);
+  }
+}
+
+/* عدّي واختاري الرقم */
+function engCount(root, li, item, min, max){
+  const g = gameScaffold(root, li);
+  const N = min + Math.floor(Math.random()*(max-min+1));
+  for(let i=0;i<N;i++){
+    const a = document.createElement("div");
+    a.className = "tapitem"; a.textContent = item; a.style.cursor = "default";
+    const [x,y] = randPos(g.stage, 0, 0, 20);
+    a.style.left = x+"px"; a.style.top = y+"px";
+    g.stage.appendChild(a);
+  }
+  const ans = el("div","answers");
+  ans.style.position = "relative"; ans.style.zIndex = "4";
+  const opts = new Set([N]);
+  while(opts.size<3){ const d = N + (Math.floor(Math.random()*5)-2); if(d>0 && d!==N) opts.add(d); }
+  [...opts].sort(()=>Math.random()-.5).forEach(o=>{
+    const b = el("button","",String(o));
+    b.onclick = ()=>{
+      if(o===N){ sndGood(); g.msg.textContent = "صح! 👏"; speak("برافو!"); setTimeout(g.win, 400); }
+      else { g.bump(); g.msg.textContent = "لأ، عدي تاني!"; speak("عدي تاني"); }
+    };
+    ans.appendChild(b);
+  });
+  g.stage.parentElement.appendChild(ans);
+}
+
+/* فرقعي اللون الصح بس */
+function engPopOnly(root, li, target, other, nTarget, nOther, targetName){
+  const g = gameScaffold(root, li);
+  let popped = 0;
+  const items = [];
+  for(let i=0;i<nTarget;i++) items.push(target);
+  for(let i=0;i<nOther;i++) items.push(other);
+  items.sort(()=>Math.random()-.5);
+  items.forEach(it=>{
+    const b = document.createElement("button");
+    b.className = "tapitem"; b.textContent = it;
+    const [x,y] = randPos(g.stage);
+    b.style.left = x+"px"; b.style.top = y+"px";
+    b.onclick = ()=>{
+      if(b.dataset.x || g.done()) return;
+      if(it === target){
+        b.dataset.x = 1; sndGood(); b.textContent = "💥";
+        popped++; g.msg.textContent = `فرقعتي ${popped} من ${nTarget} 🎈`;
+        if(popped>=nTarget) setTimeout(g.win, 600);
+      } else {
+        g.bump(); g.msg.textContent = `لأ! ${targetName} بس`;
+        speak(`لأ، ${targetName} بس`);
+      }
+    };
+    g.stage.appendChild(b);
+  });
+}
+
+/* هجي كلمة */
+function engSpell(root, li, word){
+  const g = gameScaffold(root, li);
+  const letters = word.split("");
+  const shuffled = letters.slice().sort(()=>Math.random()-.5);
+  // لو اتكررت نفس الترتيبة، اعكسها
+  if(shuffled.join("") === word) shuffled.reverse();
+  let need = 0;
+  const row = el("div","answers");
+  row.style.position = "relative"; row.style.zIndex = "4"; row.style.marginTop = "60px";
+  shuffled.forEach(ch=>{
+    const b = el("button","",ch);
+    b.style.fontSize = "44px";
+    b.onclick = ()=>{
+      if(b.dataset.used || g.done()) return;
+      if(ch === letters[need] && b.dataset.k === String(need)){
+        b.dataset.used = 1; sndGood(); b.style.opacity = ".35";
+        speak(AR_LETTER_NAMES[ch] || ch);
+        need++; g.msg.textContent = `صح! فاضل ${letters.length - need}`;
+        if(need >= letters.length) setTimeout(g.win, 500);
+      } else if(ch === letters[need]){
+        b.dataset.used = 1; sndGood(); b.style.opacity = ".35";
+        speak(AR_LETTER_NAMES[ch] || ch);
+        need++; g.msg.textContent = `صح! فاضل ${letters.length - need}`;
+        if(need >= letters.length) setTimeout(g.win, 500);
+      } else {
+        g.bump(); g.msg.textContent = "لأ، الحرف اللي بعده إيه؟";
+      }
+    };
+    row.appendChild(b);
+  });
+  g.stage.appendChild(row);
+}
+
+/* لاقي المختبي ورا الحجاب */
+function engFindHidden(root, li, hider, seeker, n, total){
+  const g = gameScaffold(root, li);
+  let found = 0;
+  const spots = [];
+  for(let i=0;i<total;i++) spots.push(i < n);
+  spots.sort(()=>Math.random()-.5);
+  spots.forEach(has=>{
+    const b = document.createElement("button");
+    b.className = "tapitem"; b.textContent = hider; b.style.fontSize = "54px";
+    const [x,y] = randPos(g.stage);
+    b.style.left = x+"px"; b.style.top = y+"px";
+    b.onclick = ()=>{
+      if(b.dataset.open || g.done()) return;
+      b.dataset.open = 1;
+      if(has){
+        sndGood(); b.textContent = seeker; speak("لقيتيها!");
+        found++; g.msg.textContent = `لقيتي ${found} من ${n} ${seeker}`;
+        if(found>=n) setTimeout(g.win, 600);
+      } else {
+        sndTap(); b.style.opacity = ".4"; b.textContent = "🍃";
+        g.msg.textContent = "هنا مفيش حاجة، دوري في حتة تانية";
+      }
+    };
+    g.stage.appendChild(b);
+  });
+}
+
+const OLD_GAME = SCREENS.game;
+SCREENS.game = function(root, li){
+  if(li <= 7) return OLD_GAME(root, li);
+  switch(li){
+    case 8:  return engTapAll(root, li, "🦋", 6, "لمّيتي");
+    case 9:  return engCount(root, li, "🐥", 4, 9);
+    case 10: return engPopOnly(root, li, "🟦", "🎈", 4, 5, "الزرقا");
+    case 11: return engSpell(root, li, "ماما");
+    case 12: return engFindHidden(root, li, "🌳", "🐝", 3, 7);
+    case 13: return engTapAll(root, li, "⭐", 7, "لمّيتي");
+    case 14: return engCount(root, li, "🍇", 5, 10);
+    case 15: return engPopOnly(root, li, "🟡", "🎈", 4, 5, "الصفرا");
+    case 16: return engSpell(root, li, "بوبو");
+    case 17: return engFindHidden(root, li, "🌸", "🐞", 4, 8);
+    case 18: return engTapAll(root, li, "🍓", 6, "قطفتي");
+    case 19: return engCount(root, li, "🐠", 6, 10);
+    case 20: return engPopOnly(root, li, "🟣", "🎈", 5, 5, "البنفسجي");
+    case 21: return engSpell(root, li, "منايا");
+    case 22: return engFindHidden(root, li, "🌳", "🐰", 4, 8);
+    case 23: return engCount(root, li, "❤️", 8, 12);
+  }
+};
+
+</script>
+<script>
+// Monaya World — تاب تصحيح النطق (س، ش، ص): الهوا يطلع من البق مش من المناخير
+"use strict";
+
+const PHON_LETTERS = [
+  { L:"س", name:"سين", word:"سمكة", icon:"🐟",
+    hear:"سين. سـ سـ سـ. سمكة.",
+    steps:["قفلي سنانك على بعض، وخلي لسانك وراهم","طلّعي الهوا من بقك بالراحة: سـ سـ سـ","حطي إيدك قدام بقك وإحسّي بالهوا طالع","حطي إيدك قدام مناخيرك: مينفعش تحسّي بأي هوا!"] },
+  { L:"ش", name:"شين", word:"شمس", icon:"☀️",
+    hear:"شين. شـ شـ شـ. شمس.",
+    steps:["برّزي شفايفك لقدام زي البوسة","طلّعي الهوا من بقك: شـ شـ شـ","زي ما بنقول لحد يبطّل دوشة: شـ شـ شـ","افتكري: كل الهوا من بقك، مش من مناخيرك"] },
+  { L:"ص", name:"صاد", word:"صقر", icon:"🦅",
+    hear:"صاد. صـ صـ صـ. صقر.",
+    steps:["افتحي بقك شوية، وخلي لسانك نازل تحت","طلّعي الهوا تقيل من بقك: صـ صـ صـ","الصاد أخت السين التقيلة، صوتها أعلى وأقوى","وبرضو: الهوا كله من بقك، مش من مناخيرك"] }
+];
+
+/* رسم بروفايل وش مع أنيميشن هوا */
+function mouthSVG(mode){
+  // mode: "mouth" (صح) أو "nose" (غلط)
+  const good = mode === "mouth";
+  const air = good
+    ? `<circle class="air a1" cx="52" cy="118" r="5"/><circle class="air a2" cx="52" cy="118" r="4"/><circle class="air a3" cx="52" cy="118" r="6"/>`
+    : `<circle class="airn a1" cx="66" cy="86" r="4"/><circle class="airn a2" cx="66" cy="86" r="3"/><circle class="airn a3" cx="66" cy="86" r="5"/>`;
+  return `<svg viewBox="0 0 200 170" style="width:100%;max-width:170px">
+    <path d="M140 15 C 100 8, 72 38, 74 66 L 76 70 C 66 74, 58 82, 64 88 L 72 92 C 62 96, 60 104, 70 106 C 62 110, 62 118, 72 119 C 66 126, 72 136, 88 138 L 96 155 L 175 155 L 175 15 Z"
+      fill="#ffd9b8" stroke="#e8a87c" stroke-width="2"/>
+    <circle cx="100" cy="62" r="6" fill="#333"/>
+    <ellipse cx="60" cy="112" rx="9" ry="6" fill="#7a3226"/>
+    <ellipse cx="60" cy="114" rx="6" ry="3.4" fill="#e86a7a"/>
+    ${air}
+  </svg>`;
+}
+
+SCREENS.phon = function(root){
+  const s = el("div","screen");
+  s.appendChild(topbar("اتعلمي النطق 🗣️", back));
+  const g = el("div","menu-grid");
+  PHON_LETTERS.forEach((P,i)=>{
+    g.appendChild(bigBtn(`حرف ال${P.name} ${P.icon}`,"teal",P.L,()=>{ go("phonletter", i); }));
+  });
+  const tip = el("p","subtitle","القاعدة الذهبية: الهوا يطلع من بقك مش من مناخيرك 💨");
+  tip.style.fontSize = "20px";
+  s.appendChild(g); s.appendChild(tip);
+  root.appendChild(s);
+  setTimeout(()=>speak("يلا نتعلم نطق الحروف الصح"), 300);
+};
+
+SCREENS.phonletter = function(root, i){
+  const P = PHON_LETTERS[i];
+  const s = el("div","screen");
+  s.appendChild(topbar(`حرف ال${P.name}`, ()=>go("phon")));
+  const big = el("div","", P.L);
+  big.style.cssText = "font-size:84px;font-weight:bold;color:#d12f7c;text-align:center;line-height:1.1";
+  s.appendChild(big);
+
+  const hear = bigBtn("اسمعي الحرف","purple","🔊",()=>{ speak(P.hear); });
+  hear.style.cssText = "margin:4px auto;padding:10px 26px;font-size:22px";
+  s.appendChild(hear);
+
+  const cmp = el("div","phon-cmp");
+  cmp.innerHTML = `
+    <div class="phon-card good">
+      <div class="cap">كده صح ✅<br>الهوا من بقك</div>
+      ${mouthSVG("mouth")}
+    </div>
+    <div class="phon-card bad">
+      <div class="cap">كده غلط ❌<br>مش من مناخيرك</div>
+      ${mouthSVG("nose")}
+    </div>`;
+  s.appendChild(cmp);
+
+  const list = el("div","phon-steps");
+  P.steps.forEach((t,si)=>{
+    const b = el("button","phon-step", `${si+1}. ${t}`);
+    b.onclick = ()=>{ sndTap(); speak(t); };
+    list.appendChild(b);
+  });
+  s.appendChild(list);
+
+  const prac = bigBtn("دلوقتي انتي: قولي الحرف!","green","🎤",()=>{ speak("يلا يا بطلة! قولي " + P.hear); });
+  prac.style.cssText = "margin:6px auto;padding:10px 26px;font-size:22px";
+  s.appendChild(prac);
+
+  root.appendChild(s);
+  setTimeout(()=>speak(`حرف ال${P.name}. ${P.steps[0]}`), 300);
+};
+
+</script>
+<script>
+// Monaya World — أساسيات الشطرنج: دروس + تدريب (من غير لعب كامل)
+"use strict";
+
+/* توليد الحركات القانونية على رقعة فاضية */
+function chessMoves(piece, r, c){
+  const M = [];
+  const inside = (r,c)=> r>=0 && r<8 && c>=0 && c<8;
+  const slide = (dirs)=>{
+    dirs.forEach(([dr,dc])=>{
+      let nr=r+dr, nc=c+dc;
+      while(inside(nr,nc)){ M.push([nr,nc]); nr+=dr; nc+=dc; }
+    });
+  };
+  if(piece==="♟"){ if(r>0) M.push([r-1,c]); if(r===6) M.push([r-2,c]); }
+  if(piece==="♞"){ [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]].forEach(([dr,dc])=>{ if(inside(r+dr,c+dc)) M.push([r+dr,c+dc]); }); }
+  if(piece==="♜"){ slide([[-1,0],[1,0],[0,-1],[0,1]]); }
+  if(piece==="♝"){ slide([[-1,-1],[-1,1],[1,-1],[1,1]]); }
+  if(piece==="♛"){ slide([[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[-1,1],[1,-1],[1,1]]); }
+  if(piece==="♚"){ for(let dr=-1;dr<=1;dr++) for(let dc=-1;dc<=1;dc++){ if((dr||dc) && inside(r+dr,c+dc)) M.push([r+dr,c+dc]); } }
+  return M;
+}
+
+const CHESS_LESSONS = [
+  { key:"pawn", name:"البيدق (العسكري)", piece:"♟", start:[6,3],
+    explain:"البيدق زي العسكري الصغير: بيمشي لقدام خطوة واحدة. وأول مرة في حياته يقدر يمشي خطوتين! بس بياكل بالجنب، مش قدام.",
+    prompt:"دوسي على كل الخانات اللي البيدق يقدر يروحها" },
+  { key:"knight", name:"الحصان", piece:"♞", start:[3,3],
+    explain:"الحصان بيمشي حرف إل: اتنين قدام وواحدة جنب. وأجمل حاجة فيه إنه بينط فوق أي قطعة!",
+    prompt:"دوسي على كل الخانات اللي الحصان يقدر يروحها" },
+  { key:"rook", name:"القلعة", piece:"♜", start:[4,4],
+    explain:"القلعة بتمشي على طول: قدام وورا ويمين وشمال، زي ما هي عايزة، بس في خط مستقيم.",
+    prompt:"دوسي على كل الخانات اللي القلعة تقدر تروحها" },
+  { key:"bishop", name:"الفيل", piece:"♝", start:[4,4],
+    explain:"الفيل بيمشي بالجنب بس! قطري زي السلم المايل، ويفضل على لونه طول اللعبة.",
+    prompt:"دوسي على كل الخانات اللي الفيل يقدر يروحها" },
+  { key:"queen", name:"الوزيرة", piece:"♛", start:[4,4],
+    explain:"الوزيرة أقوى قطعة: بتمشي زي القلعة وزي الفيل مع بعض. مستقيم وقطري، أي عدد خانات!",
+    prompt:"دوسي على كل الخانات اللي الوزيرة تقدر تروحها" },
+  { key:"king", name:"الملك", piece:"♚", start:[4,4],
+    explain:"الملك أهم قطعة: بيمشي خطوة واحدة بس في أي تجاه. لو الملك اتكش لازم يتحمي، ولو مفيش حماية يبقى كش مات واللعبة خلصت!",
+    prompt:"دوسي على كل الخانات اللي الملك يقدر يروحها" }
+];
+
+function chessBoard(piece, r, c){
+  const bd = el("div","chess-board");
+  for(let rr=0;rr<8;rr++) for(let cc=0;cc<8;cc++){
+    const sq = el("button","chess-sq " + (((rr+cc)%2) ? "d" : "l"));
+    sq.dataset.r = rr; sq.dataset.c = cc;
+    if(rr===r && cc===c){ sq.textContent = piece; sq.classList.add("piece"); }
+    bd.appendChild(sq);
+  }
+  return bd;
+}
+
+SCREENS.chess = function(root){
+  const s = el("div","screen");
+  s.appendChild(topbar("أساسيات الشطرنج ♟️", back));
+  const intro = el("p","subtitle","الشطرنج لعبة ذكاء! الرقعة ٨ خانات في ٨ خانات، وكل قطعة ليها طريقة مشي. اتعلميهم واحدة واحدة.");
+  intro.style.fontSize = "19px";
+  s.appendChild(intro);
+  const g = el("div","menu-grid");
+  CHESS_LESSONS.forEach((L,i)=>{
+    g.appendChild(bigBtn(L.name,"blue",L.piece,()=>{ go("chesslesson", i); }));
+  });
+  s.appendChild(g);
+  root.appendChild(s);
+  setTimeout(()=>speak("يلا نتعلم الشطرنج!"), 300);
+};
+
+SCREENS.chesslesson = function(root, i){
+  const L = CHESS_LESSONS[i];
+  const [pr, pc] = L.start;
+  const moves = chessMoves(L.piece, pr, pc);
+  const s = el("div","screen");
+  s.appendChild(topbar(L.name, ()=>go("chess")));
+  const msg = el("div","game-msg","");
+  msg.style.fontSize = "20px";
+  msg.textContent = L.explain;
+  s.appendChild(msg);
+  const stage = el("div","");
+  stage.style.cssText = "position:relative;width:100%;max-width:420px;margin:0 auto";
+  const bd = chessBoard(L.piece, pr, pc);
+  stage.appendChild(bd);
+  s.appendChild(stage);
+  root.appendChild(s);
+  speak(L.explain);
+
+  /* عرض متحرك: ورّي الحركات واحدة واحدة */
+  let demo = true, foundSet = new Set();
+  const total = moves.length;
+  let di = 0;
+  const demoTimer = setInterval(()=>{
+    if(!demo){ clearInterval(demoTimer); return; }
+    if(di >= moves.length){
+      clearInterval(demoTimer);
+      // امسحي الهايلايت وابدأي التدريب
+      bd.querySelectorAll(".hint").forEach(x=>x.classList.remove("hint"));
+      demo = false;
+      msg.textContent = L.prompt;
+      speak(L.prompt);
+      return;
+    }
+    const [r,c] = moves[di++];
+    const sq = bd.children[r*8+c];
+    if(sq) sq.classList.add("hint");
+  }, 420);
+
+  bd.querySelectorAll(".chess-sq").forEach(sq=>{
+    sq.onclick = ()=>{
+      if(demo) return;
+      const r = +sq.dataset.r, c = +sq.dataset.c;
+      const key = r+","+c;
+      const legal = moves.some(([mr,mc])=> mr===r && mc===c);
+      if(legal && !foundSet.has(key)){
+        foundSet.add(key);
+        sq.classList.add("found"); sndGood();
+        msg.textContent = `صح! لقيتي ${foundSet.size} من ${total} ✅`;
+        if(foundSet.size >= total){
+          msg.textContent = "برافو! عرفتي كل الحركات 🎉";
+          speak("برافو يا مُنايا! عرفتي كل حركات " + L.name);
+          const ov = el("div","win-overlay");
+          ov.style.position = "absolute";
+          ov.innerHTML = `<div class="big">برافو! 🎉</div>`;
+          const next = el("button","nextbtn", i+1 < CHESS_LESSONS.length ? "الدرس اللي بعده ⬅" : "خلصتي الدروس! 🏆");
+          next.onclick = ()=>{ sndTap(); if(i+1 < CHESS_LESSONS.length) go("chesslesson", i+1); else go("chess"); };
+          const again = el("button","nextbtn","تاني 🔁");
+          again.style.background = "linear-gradient(180deg,#5db6ff,#2b7fe0)";
+          again.onclick = ()=>{ sndTap(); go("chesslesson", i); };
+          ov.appendChild(next); ov.appendChild(again);
+          stage.appendChild(ov);
+        }
+      } else if(!legal){
+        sndBad();
+        msg.textContent = "لأ، دي مش حركة صح. فكري تاني!";
+      }
+    };
+  });
+};
+
+</script>
+<script>
 /* ---------- تحديث تلقائي: لو في نسخة أجدد على السيرفر حمّلها ---------- */
-const APP_VERSION = "1.2";
+const APP_VERSION = "1.3";
 (function(){
   try{
     if(!/^https?:/.test(location.protocol)) return;
